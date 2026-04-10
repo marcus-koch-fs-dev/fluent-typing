@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import {
   createInputCaptureBuffer,
   type CapturedInputEvent,
-} from '../lib/inputCapture'
+} from '@lib/inputCapture'
 
 type UseInputCaptureOptions = {
   value: string

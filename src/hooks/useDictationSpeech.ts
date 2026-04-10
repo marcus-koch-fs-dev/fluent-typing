@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import {
   createDictationController,
   type DictationController,
-} from '../lib/createDictationController'
-import { createWebSpeechEngine } from '../lib/createWebSpeechEngine'
-import type { SpeechStatus, SpeechVoice } from '../lib/SpeechEngine'
-import { pickBestVoice } from '../lib/pickBestVoice'
+} from '@lib/createDictationController'
+import { createWebSpeechEngine } from '@lib/createWebSpeechEngine'
+import type { SpeechStatus, SpeechVoice } from '@lib/SpeechEngine'
+import { pickBestVoice } from '@lib/pickBestVoice'
 
 export function useDictationSpeech() {
   const [status, setStatus] = useState<SpeechStatus>('idle')

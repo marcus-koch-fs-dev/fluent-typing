@@ -1,4 +1,4 @@
-import { DictationPage } from './pages/DictationPage'
+import { DictationPage } from '@pages/DictationPage'
 import './App.css'
 
 function App() {

@@ -1,4 +1,4 @@
-import type { TrainingMode } from '../lib/modes'
+import type { TrainingMode } from '@lib/modes'
 
 type ModeSelectorProps = {
   modes: TrainingMode[]

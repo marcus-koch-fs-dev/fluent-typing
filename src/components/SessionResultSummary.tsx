@@ -1,4 +1,4 @@
-import type { SessionResult } from '../lib/sessionResult'
+import type { SessionResult } from '@lib/sessionResult'
 
 type SessionResultSummaryProps = {
   result: SessionResult | null
