@@ -10,6 +10,7 @@ type TextAreasProps = {
   onTypingInput: (event: FormEvent<HTMLTextAreaElement>) => void
   onTypingKeyUp: (event: KeyboardEvent<HTMLTextAreaElement>) => void
   showSourceText: boolean
+  onToggleSourceText: () => void
   sessionActive: boolean
 }
 
@@ -23,6 +24,7 @@ export function TextAreas({
   onTypingInput,
   onTypingKeyUp,
   showSourceText,
+  onToggleSourceText,
   sessionActive,
 }: TextAreasProps) {
   return (
@@ -30,12 +32,21 @@ export function TextAreas({
       {showSourceText ? (
         <section className="glass-panel card border border-base-300 shadow-xl">
           <div className="card-body gap-4">
-            <div>
-              <p className="panel-title">Reference</p>
-              <h2 className="card-title text-xl">Source text</h2>
-              <p className="text-sm text-base-content/70">
-                Paste or edit the dictation prompt before you start.
-              </p>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="panel-title">Reference</p>
+                <h2 className="card-title text-xl">Source text</h2>
+                <p className="text-sm text-base-content/70">
+                  Paste or edit the dictation prompt before you start.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-ghost btn-xs text-base-content/70"
+                onClick={onToggleSourceText}
+              >
+                Hide
+              </button>
             </div>
 
             <textarea
@@ -52,10 +63,21 @@ export function TextAreas({
       ) : (
         <section className="glass-panel card border border-dashed border-base-300 shadow-sm">
           <div className="card-body gap-2 py-4">
-            <p className="panel-title">Reference</p>
-            <p className="text-sm text-base-content/70">
-              Source text is hidden for a cleaner dictation run.
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="panel-title">Reference</p>
+                <p className="text-sm text-base-content/70">
+                  Source text is hidden for a cleaner dictation run.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline btn-xs"
+                onClick={onToggleSourceText}
+              >
+                Show
+              </button>
+            </div>
           </div>
         </section>
       )}

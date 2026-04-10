@@ -145,13 +145,6 @@ function App() {
           <div className="flex flex-none flex-wrap items-center justify-end gap-2">
             <ModeSelector modes={trainingModes} activeModeId={modeId} />
             <PlaybackControls onReset={session.resetSession} />
-            <button
-              type="button"
-              className={`btn btn-sm ${sourceTextVisible ? 'btn-ghost' : 'btn-primary'}`}
-              onClick={() => setShowSourceText(sourceTextVisible ? 'false' : 'true')}
-            >
-              {sourceTextVisible ? 'Hide source' : 'Show source'}
-            </button>
             <select
               className="select select-bordered select-sm w-40"
               value={theme}
@@ -189,6 +182,7 @@ function App() {
             onTypingInput={inputCapture.handleInput}
             onTypingKeyUp={inputCapture.handleKeyUp}
             showSourceText={sourceTextVisible}
+            onToggleSourceText={() => setShowSourceText(sourceTextVisible ? 'false' : 'true')}
             sessionActive={session.sessionLocked}
           />
 
