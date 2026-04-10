@@ -4,8 +4,8 @@ type PlaybackControlsProps = {
 
 export function PlaybackControls({ onReset }: PlaybackControlsProps) {
   return (
-    <div className="controls">
-      <button type="button" onClick={onReset}>
+    <div className="control-stack">
+      <button type="button" className="btn btn-outline btn-secondary" onClick={onReset}>
         Reset
       </button>
     </div>

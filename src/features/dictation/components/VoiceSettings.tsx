@@ -28,10 +28,14 @@ export function VoiceSettings({
   onPitchChange,
 }: VoiceSettingsProps) {
   return (
-    <div className="settings-grid">
-      <label className="field">
-        <span>Language</span>
-        <select value={language} onChange={(event) => onLanguageChange(event.target.value)}>
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <label className="form-control">
+        <span className="label-text mb-2 font-semibold">Language</span>
+        <select
+          className="select select-bordered w-full"
+          value={language}
+          onChange={(event) => onLanguageChange(event.target.value)}
+        >
           {!languages.length ? <option value={language}>{language}</option> : null}
           {languages.map((entry) => (
             <option key={entry} value={entry}>
@@ -41,9 +45,13 @@ export function VoiceSettings({
         </select>
       </label>
 
-      <label className="field">
-        <span>Voice</span>
-        <select value={voiceURI} onChange={(event) => onVoiceChange(event.target.value)}>
+      <label className="form-control">
+        <span className="label-text mb-2 font-semibold">Voice</span>
+        <select
+          className="select select-bordered w-full"
+          value={voiceURI}
+          onChange={(event) => onVoiceChange(event.target.value)}
+        >
           {!voicesForLanguage.length ? (
             <option value="">
               {voices.length ? 'Select language first' : 'No voices available'}
@@ -57,9 +65,10 @@ export function VoiceSettings({
         </select>
       </label>
 
-      <label className="field">
-        <span>Rate: {rate.toFixed(2)}</span>
+      <label className="form-control">
+        <span className="label-text mb-2 font-semibold">Rate: {rate.toFixed(2)}</span>
         <input
+          className="range range-primary"
           type="range"
           min="0.7"
           max="1.15"
@@ -69,9 +78,10 @@ export function VoiceSettings({
         />
       </label>
 
-      <label className="field">
-        <span>Pitch: {pitch.toFixed(2)}</span>
+      <label className="form-control">
+        <span className="label-text mb-2 font-semibold">Pitch: {pitch.toFixed(2)}</span>
         <input
+          className="range range-secondary"
           type="range"
           min="0.8"
           max="1.2"

@@ -19,17 +19,33 @@ export function SessionStatus({
 }: SessionStatusProps) {
   return (
     <>
-      <div className="status-row">
-        <strong>Status:</strong> <span>{status}</span>
-        <strong>Session:</strong> <span>{sessionActive ? 'active' : 'idle'}</span>
-        <strong>Flow:</strong>{' '}
-        <span>{awaitingChunkInput ? 'paused until chunk matches' : 'ready'}</span>
-        <strong>Input events:</strong> <span>{inputEventCount}</span>
-        <strong>Keydowns:</strong> <span>{keydownCount}</span>
+      <div className="status-grid">
+        <div className="metric-tile rounded-box p-3">
+          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Speech</p>
+          <p className="mt-2 text-lg font-semibold capitalize">{status}</p>
+        </div>
+        <div className="metric-tile rounded-box p-3">
+          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Session</p>
+          <p className="mt-2 text-lg font-semibold">{sessionActive ? 'Active' : 'Idle'}</p>
+        </div>
+        <div className="metric-tile rounded-box p-3">
+          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Flow</p>
+          <p className="mt-2 text-lg font-semibold">
+            {awaitingChunkInput ? 'Waiting' : 'Ready'}
+          </p>
+        </div>
+        <div className="metric-tile rounded-box p-3">
+          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Events</p>
+          <p className="mt-2 text-lg font-semibold">{inputEventCount}</p>
+        </div>
+        <div className="metric-tile rounded-box p-3">
+          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Keydowns</p>
+          <p className="mt-2 text-lg font-semibold">{keydownCount}</p>
+        </div>
       </div>
 
       {error ? (
-        <p className="error" role="alert">
+        <p className="alert alert-error mt-4" role="alert">
           {error}
         </p>
       ) : null}
