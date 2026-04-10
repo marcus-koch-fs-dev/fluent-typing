@@ -11,7 +11,7 @@ import { useDictationSpeech } from './features/dictation/hooks/useDictationSpeec
 import { useDictationSession } from './features/dictation/hooks/useDictationSession'
 import { trainingModes } from './features/dictation/modes'
 import type { SessionResult } from './features/dictation/evaluation/sessionResult'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocalStorageJsonState } from './shared/hooks/useLocalStorageJsonState'
 import { useLocalStorageState } from './shared/hooks/useLocalStorageState'
 import './App.css'
@@ -109,8 +109,19 @@ function App() {
   const error = session.error ?? speech.error
   const latestResult = sessionResults[0] ?? null
 
+  function applyTheme(nextTheme: string) {
+    document.documentElement.setAttribute('data-theme', nextTheme)
+    document.body.setAttribute('data-theme', nextTheme)
+    setTheme(nextTheme)
+  }
+
+  useEffect(() => {
+    applyTheme(theme)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [theme])
+
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div className="app-shell bg-base-200 text-base-content transition-colors duration-300">
       <main className="app-frame">
         <div className="app-navbar navbar glass-panel rounded-box border border-base-300 shadow-xl">
           <div className="flex-1">
@@ -130,7 +141,7 @@ function App() {
             <select
               className="select select-bordered select-sm w-40"
               value={theme}
-              onChange={(event) => setTheme(event.target.value)}
+              onChange={(event) => applyTheme(event.target.value)}
             >
               {THEMES.map((entry) => (
                 <option key={entry} value={entry}>

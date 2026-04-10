@@ -5,9 +5,9 @@
 .app-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 32%),
-    radial-gradient(circle at top right, color-mix(in srgb, var(--color-secondary) 14%, transparent), transparent 30%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-base-200) 68%, transparent), var(--color-base-100));
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 30%, transparent), transparent 34%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-secondary) 22%, transparent), transparent 32%),
+    linear-gradient(180deg, var(--color-base-200), var(--color-base-100));
 }
 
 .app-frame {
@@ -24,7 +24,7 @@
 }
 
 .glass-panel {
-  background: color-mix(in srgb, var(--color-base-100) 86%, transparent);
+  background: color-mix(in srgb, var(--color-base-100) 94%, transparent);
   backdrop-filter: blur(20px);
 }
 
@@ -46,7 +46,7 @@
 
 .metric-tile {
   border: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
-  background: color-mix(in srgb, var(--color-base-100) 92%, transparent);
+  background: color-mix(in srgb, var(--color-base-100) 98%, transparent);
 }
 
 .compact-grid {
