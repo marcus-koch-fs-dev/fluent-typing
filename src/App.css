@@ -1,29 +1,103 @@
 #root {
-  max-width: 1280px;
+  width: min(900px, 100%);
   margin: 0 auto;
   padding: 2rem;
-  text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.shell {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.header {
+  display: grid;
+  gap: 0.5rem;
 }
 
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
 }
 
-.card {
-  padding: 2em;
+h1 {
+  margin: 0;
 }
 
-.read-the-docs {
-  color: #888;
+.lede {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #3e3e3e;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 180px;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #4d4d4d;
+  resize: vertical;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.status-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.settings-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.field select,
+.field input[type='range'] {
+  width: 100%;
+}
+
+.error {
+  margin: 0;
+  color: #ff8080;
+}
+
+@media (prefers-color-scheme: light) {
+  .panel {
+    border-color: #d6d6d6;
+    background-color: #fafafa;
+  }
+
+  .text-input {
+    border-color: #c8c8c8;
+    background-color: #fff;
+  }
 }
