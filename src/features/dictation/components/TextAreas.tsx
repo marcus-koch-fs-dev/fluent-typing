@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react'
+import type { FormEvent, KeyboardEvent } from 'react'
 
 type TextAreasProps = {
   text: string
@@ -6,6 +6,9 @@ type TextAreasProps = {
   typedText: string
   onTypedTextChange: (value: string) => void
   onTypingKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void
+  onTypingBeforeInput: (event: FormEvent<HTMLTextAreaElement>) => void
+  onTypingInput: (event: FormEvent<HTMLTextAreaElement>) => void
+  onTypingKeyUp: (event: KeyboardEvent<HTMLTextAreaElement>) => void
   sessionActive: boolean
 }
 
@@ -15,6 +18,9 @@ export function TextAreas({
   typedText,
   onTypedTextChange,
   onTypingKeyDown,
+  onTypingBeforeInput,
+  onTypingInput,
+  onTypingKeyUp,
   sessionActive,
 }: TextAreasProps) {
   return (
@@ -41,6 +47,9 @@ export function TextAreas({
         value={typedText}
         onChange={(event) => onTypedTextChange(event.target.value)}
         onKeyDown={onTypingKeyDown}
+        onBeforeInput={onTypingBeforeInput}
+        onInput={onTypingInput}
+        onKeyUp={onTypingKeyUp}
         placeholder="Focus here, then press Enter to start the dictation session..."
         spellCheck={false}
       />

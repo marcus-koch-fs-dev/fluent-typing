@@ -4,6 +4,7 @@ import { PlaybackControls } from './features/dictation/components/PlaybackContro
 import { SessionStatus } from './features/dictation/components/SessionStatus'
 import { TextAreas } from './features/dictation/components/TextAreas'
 import { VoiceSettings } from './features/dictation/components/VoiceSettings'
+import { useInputCapture } from './features/dictation/hooks/useInputCapture'
 import { useDictationSpeech } from './features/dictation/hooks/useDictationSpeech'
 import { useDictationSession } from './features/dictation/hooks/useDictationSession'
 import { trainingModes } from './features/dictation/modes'
@@ -20,6 +21,10 @@ function App() {
   const activeMode = trainingModes.find((mode) => mode.id === modeId)
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
+  const inputCapture = useInputCapture({
+    value: typedText,
+    onValueChange: setTypedText,
+  })
   const speech = useDictationSpeech()
   const session = useDictationSession({
     text,
@@ -30,7 +35,10 @@ function App() {
     resume: speech.resume,
     stop: speech.stop,
     clearSpeechError: speech.clearError,
-    resetTypedText: () => setTypedText(''),
+    resetTypedText: () => {
+      inputCapture.resetCapture()
+      setTypedText('')
+    },
   })
   const error = session.error ?? speech.error
 
@@ -48,8 +56,14 @@ function App() {
           text={text}
           onTextChange={setText}
           typedText={typedText}
-          onTypedTextChange={setTypedText}
-          onTypingKeyDown={session.handleTypingKeyDown}
+          onTypedTextChange={inputCapture.handleChange}
+          onTypingKeyDown={(event) => {
+            inputCapture.handleKeyDown(event)
+            session.handleTypingKeyDown(event)
+          }}
+          onTypingBeforeInput={inputCapture.handleBeforeInput}
+          onTypingInput={inputCapture.handleInput}
+          onTypingKeyUp={inputCapture.handleKeyUp}
           sessionActive={session.sessionLocked}
         />
         <ChunkSummary
@@ -77,6 +91,8 @@ function App() {
           status={speech.status}
           sessionActive={session.sessionActive}
           awaitingChunkInput={session.awaitingChunkInput}
+          inputEventCount={inputCapture.eventCount}
+          keydownCount={inputCapture.keydownCount}
           error={error}
         />
       </section>
