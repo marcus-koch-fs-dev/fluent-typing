@@ -60,13 +60,47 @@
 - Buffer input events and batch processing at short intervals (e.g. animation frame).
 - Keep scoring and normalization deterministic and testable.
 
-## Modes (Initial Proposal)
+## Modes (Current Direction)
 - `Dictation`:
-  - Audio-first, no visible reference text during typing.
-- `Assisted`:
-  - Audio with optional visible text and keyboard hints.
-- `Sprint`:
-  - Time-boxed attempts with speed emphasis.
+  - Audio-first.
+  - Text is spoken in chunks.
+  - Session starts on `Enter` or first real keystroke in the typing field.
+  - Typing stays continuous in one input field.
+  - Evaluation happens only after the full dictation is finished.
+- `Motorik`:
+  - Single letters, letter groups or short word groups.
+  - Focus on finger memory, rhythm and repetition.
+  - Independent from full-text dictation flow.
+- `Mode 3`:
+  - Intentionally open.
+  - Architecture should allow a third mode without rewriting the dictation flow.
+
+## Dictation Rules (Current)
+- Chunking:
+  - Hard boundaries at `.`, `!`, `?`, `:`
+  - Soft boundary at `,` only when a segment grows too long
+  - Long segments split again at roughly `5-6` words
+  - Quotes are spoken normally but do not define chunk boundaries
+- Start:
+  - `Enter` in the typing field starts the session
+  - First real keystroke can also start the session automatically
+- Playback flow:
+  - Chunks are for speech playback, not for live scoring
+  - Playback continues chunk by chunk until the full text is spoken
+  - Typing continues in a single text field across the full session
+- Evaluation:
+  - No live scoring during dictation mode
+  - Final evaluation only after the full text has been dictated and typed
+
+## Next Implementation Steps
+1. Add a minimal mode structure with `Dictation` as the first concrete mode.
+2. Implement dictation chunking as a separate function.
+3. Implement dictation session start rules:
+   - `Enter`
+   - first keystroke
+4. Play dictation chunks sequentially with a short transition delay.
+5. Keep user input separate from source text and reserve scoring for the end of the session.
+6. Add `Motorik` on top of the same mode structure after dictation flow is stable.
 
 ## Critical Path (Implementation Order)
 1. Define interfaces/contracts for all replaceable modules.
