@@ -9,6 +9,7 @@ type TextAreasProps = {
   onTypingBeforeInput: (event: FormEvent<HTMLTextAreaElement>) => void
   onTypingInput: (event: FormEvent<HTMLTextAreaElement>) => void
   onTypingKeyUp: (event: KeyboardEvent<HTMLTextAreaElement>) => void
+  showSourceText: boolean
   sessionActive: boolean
 }
 
@@ -21,31 +22,43 @@ export function TextAreas({
   onTypingBeforeInput,
   onTypingInput,
   onTypingKeyUp,
+  showSourceText,
   sessionActive,
 }: TextAreasProps) {
   return (
     <div className="training-stack">
-      <section className="glass-panel card border border-base-300 shadow-xl">
-        <div className="card-body gap-4">
-          <div>
+      {showSourceText ? (
+        <section className="glass-panel card border border-base-300 shadow-xl">
+          <div className="card-body gap-4">
+            <div>
+              <p className="panel-title">Reference</p>
+              <h2 className="card-title text-xl">Source text</h2>
+              <p className="text-sm text-base-content/70">
+                Paste or edit the dictation prompt before you start.
+              </p>
+            </div>
+
+            <textarea
+              id="dictation-text"
+              className="source-textarea textarea textarea-bordered w-full bg-base-100/80 text-base leading-7 shadow-inner"
+              value={text}
+              onChange={(event) => onTextChange(event.target.value)}
+              placeholder="Paste your training text here..."
+              spellCheck={false}
+              disabled={sessionActive}
+            />
+          </div>
+        </section>
+      ) : (
+        <section className="glass-panel card border border-dashed border-base-300 shadow-sm">
+          <div className="card-body gap-2 py-4">
             <p className="panel-title">Reference</p>
-            <h2 className="card-title text-xl">Source text</h2>
             <p className="text-sm text-base-content/70">
-              Paste or edit the dictation prompt before you start.
+              Source text is hidden for a cleaner dictation run.
             </p>
           </div>
-
-          <textarea
-            id="dictation-text"
-            className="source-textarea textarea textarea-bordered w-full bg-base-100/80 text-base leading-7 shadow-inner"
-            value={text}
-            onChange={(event) => onTextChange(event.target.value)}
-            placeholder="Paste your training text here..."
-            spellCheck={false}
-            disabled={sessionActive}
-          />
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="glass-panel card border border-primary/20 shadow-2xl">
         <div className="card-body gap-4">

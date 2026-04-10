@@ -22,6 +22,7 @@ const LOCAL_STORAGE_KEY = 'fluent-typing.current-text'
 const LOCAL_STORAGE_TYPING_KEY = 'fluent-typing.current-typing'
 const LOCAL_STORAGE_RESULTS_KEY = 'fluent-typing.session-results'
 const LOCAL_STORAGE_THEME_KEY = 'fluent-typing.theme'
+const LOCAL_STORAGE_SOURCE_VISIBILITY_KEY = 'fluent-typing.show-source-text'
 const THEMES = [
   'light',
   'dark',
@@ -66,6 +67,10 @@ function App() {
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
   const [theme, setTheme] = useLocalStorageState(LOCAL_STORAGE_THEME_KEY, THEMES[0])
+  const [showSourceText, setShowSourceText] = useLocalStorageState(
+    LOCAL_STORAGE_SOURCE_VISIBILITY_KEY,
+    'true',
+  )
   const [sessionResults, setSessionResults] = useLocalStorageJsonState<SessionResult[]>(
     LOCAL_STORAGE_RESULTS_KEY,
     [],
@@ -115,6 +120,8 @@ function App() {
     setTheme(nextTheme)
   }
 
+  const sourceTextVisible = showSourceText === 'true'
+
   useEffect(() => {
     applyTheme(theme)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -138,6 +145,13 @@ function App() {
           <div className="flex flex-none flex-wrap items-center justify-end gap-2">
             <ModeSelector modes={trainingModes} activeModeId={modeId} />
             <PlaybackControls onReset={session.resetSession} />
+            <button
+              type="button"
+              className={`btn btn-sm ${sourceTextVisible ? 'btn-ghost' : 'btn-primary'}`}
+              onClick={() => setShowSourceText(sourceTextVisible ? 'false' : 'true')}
+            >
+              {sourceTextVisible ? 'Hide source' : 'Show source'}
+            </button>
             <select
               className="select select-bordered select-sm w-40"
               value={theme}
@@ -174,6 +188,7 @@ function App() {
             onTypingBeforeInput={inputCapture.handleBeforeInput}
             onTypingInput={inputCapture.handleInput}
             onTypingKeyUp={inputCapture.handleKeyUp}
+            showSourceText={sourceTextVisible}
             sessionActive={session.sessionLocked}
           />
 
@@ -194,8 +209,6 @@ function App() {
               status={speech.status}
               sessionActive={session.sessionActive}
               awaitingChunkInput={session.awaitingChunkInput}
-              inputEventCount={inputCapture.eventCount}
-              keydownCount={inputCapture.keydownCount}
               error={error}
             />
           </div>
