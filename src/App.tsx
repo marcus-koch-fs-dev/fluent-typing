@@ -22,7 +22,43 @@ const LOCAL_STORAGE_KEY = 'fluent-typing.current-text'
 const LOCAL_STORAGE_TYPING_KEY = 'fluent-typing.current-typing'
 const LOCAL_STORAGE_RESULTS_KEY = 'fluent-typing.session-results'
 const LOCAL_STORAGE_THEME_KEY = 'fluent-typing.theme'
-const THEMES = ['nord', 'business', 'emerald'] as const
+const THEMES = [
+  'light',
+  'dark',
+  'cupcake',
+  'bumblebee',
+  'emerald',
+  'corporate',
+  'synthwave',
+  'retro',
+  'cyberpunk',
+  'valentine',
+  'halloween',
+  'garden',
+  'forest',
+  'aqua',
+  'lofi',
+  'pastel',
+  'fantasy',
+  'wireframe',
+  'black',
+  'luxury',
+  'dracula',
+  'cmyk',
+  'autumn',
+  'business',
+  'acid',
+  'lemonade',
+  'night',
+  'coffee',
+  'winter',
+  'dim',
+  'nord',
+  'sunset',
+  'caramellatte',
+  'abyss',
+  'silk',
+] as const
 
 function App() {
   const modeId = 'dictation'
@@ -76,120 +112,103 @@ function App() {
   return (
     <div className="app-shell" data-theme={theme}>
       <main className="app-frame">
-        <section className="hero-grid">
-          <div className="glass-panel hero rounded-[2rem] border border-base-300 shadow-2xl">
-            <div className="hero-content w-full flex-col items-stretch gap-8 p-6 lg:p-10">
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                <div className="max-w-2xl space-y-4">
-                  <div className="badge badge-primary badge-outline badge-lg">
-                    Core Feature 01
-                  </div>
-                  <div className="space-y-3">
-                    <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
-                      Dictation Playback
-                    </h1>
-                    <p className="max-w-xl text-base leading-7 text-base-content/75 sm:text-lg">
-                      {activeMode?.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="card w-full max-w-sm border border-base-300 bg-base-100/80 shadow-xl">
-                  <div className="card-body gap-4">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
-                        Interface Theme
-                      </p>
-                      <h2 className="card-title text-xl">Look and feel</h2>
-                    </div>
-                    <select
-                      className="select select-bordered w-full"
-                      value={theme}
-                      onChange={(event) => setTheme(event.target.value)}
-                    >
-                      {THEMES.map((entry) => (
-                        <option key={entry} value={entry}>
-                          {entry}
-                        </option>
-                      ))}
-                    </select>
-                    <ModeSelector modes={trainingModes} activeModeId={modeId} />
-                  </div>
-                </div>
-              </div>
-
-              <TextAreas
-                text={text}
-                onTextChange={setText}
-                typedText={typedText}
-                onTypedTextChange={inputCapture.handleChange}
-                onTypingKeyDown={(event) => {
-                  inputCapture.handleKeyDown(event)
-                  session.handleTypingKeyDown(event)
-                }}
-                onTypingBeforeInput={inputCapture.handleBeforeInput}
-                onTypingInput={inputCapture.handleInput}
-                onTypingKeyUp={inputCapture.handleKeyUp}
-                sessionActive={session.sessionLocked}
-              />
+        <div className="app-navbar navbar glass-panel rounded-box border border-base-300 shadow-xl">
+          <div className="flex-1">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
+                Typing Trainer
+              </p>
+              <h1 className="text-2xl font-black tracking-tight sm:text-3xl">
+                Fluent Typing
+              </h1>
             </div>
           </div>
 
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,0.8fr)]">
-            <div className="space-y-6">
-              <ChunkSummary
-                chunkCount={session.chunks.length}
-                currentChunk={session.currentChunk}
-                awaitingChunkInput={session.awaitingChunkInput}
-              />
-              <SessionResultSummary result={latestResult} historyCount={sessionResults.length} />
-              <div className="glass-panel card border border-base-300 shadow-xl">
-                <div className="card-body gap-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
-                        Voice Setup
-                      </p>
-                      <h2 className="card-title text-2xl">Speech controls</h2>
-                    </div>
-                    <PlaybackControls onReset={session.resetSession} />
-                  </div>
-                  <VoiceSettings
-                    languages={speech.languages}
-                    language={speech.language}
-                    onLanguageChange={speech.setLanguage}
-                    voiceURI={speech.voiceURI}
-                    onVoiceChange={speech.setVoiceURI}
-                    voices={speech.voices}
-                    voicesForLanguage={speech.voicesForLanguage}
-                    rate={speech.rate}
-                    onRateChange={speech.setRate}
-                    pitch={speech.pitch}
-                    onPitchChange={speech.setPitch}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <aside className="glass-panel card border border-base-300 shadow-xl">
-              <div className="card-body">
-                <div className="mb-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
-                    Live Session
-                  </p>
-                  <h2 className="card-title text-2xl">Run status</h2>
-                </div>
-                <SessionStatus
-                  status={speech.status}
-                  sessionActive={session.sessionActive}
-                  awaitingChunkInput={session.awaitingChunkInput}
-                  inputEventCount={inputCapture.eventCount}
-                  keydownCount={inputCapture.keydownCount}
-                  error={error}
-                />
-              </div>
-            </aside>
+          <div className="flex flex-none flex-wrap items-center justify-end gap-2">
+            <ModeSelector modes={trainingModes} activeModeId={modeId} />
+            <PlaybackControls onReset={session.resetSession} />
+            <select
+              className="select select-bordered select-sm w-40"
+              value={theme}
+              onChange={(event) => setTheme(event.target.value)}
+            >
+              {THEMES.map((entry) => (
+                <option key={entry} value={entry}>
+                  {entry}
+                </option>
+              ))}
+            </select>
           </div>
+        </div>
+
+        <section className="space-y-4">
+          <header className="glass-panel rounded-[1.75rem] border border-base-300 px-6 py-6 shadow-xl">
+            <div className="max-w-3xl space-y-3">
+              <div className="badge badge-primary badge-outline">Dictation mode</div>
+              <p className="text-base leading-7 text-base-content/75 sm:text-lg">
+                {activeMode?.description}
+              </p>
+            </div>
+          </header>
+
+          <TextAreas
+            text={text}
+            onTextChange={setText}
+            typedText={typedText}
+            onTypedTextChange={inputCapture.handleChange}
+            onTypingKeyDown={(event) => {
+              inputCapture.handleKeyDown(event)
+              session.handleTypingKeyDown(event)
+            }}
+            onTypingBeforeInput={inputCapture.handleBeforeInput}
+            onTypingInput={inputCapture.handleInput}
+            onTypingKeyUp={inputCapture.handleKeyUp}
+            sessionActive={session.sessionLocked}
+          />
+
+          <div className="compact-grid">
+            <ChunkSummary
+              chunkCount={session.chunks.length}
+              currentChunk={session.currentChunk}
+              awaitingChunkInput={session.awaitingChunkInput}
+            />
+            <SessionResultSummary result={latestResult} historyCount={sessionResults.length} />
+          </div>
+
+          <div className="glass-panel rounded-[1.5rem] border border-base-300 p-4 shadow-xl">
+            <div className="mb-4">
+              <p className="panel-title">Session Status</p>
+            </div>
+            <SessionStatus
+              status={speech.status}
+              sessionActive={session.sessionActive}
+              awaitingChunkInput={session.awaitingChunkInput}
+              inputEventCount={inputCapture.eventCount}
+              keydownCount={inputCapture.keydownCount}
+              error={error}
+            />
+          </div>
+
+          <details className="glass-panel collapse-arrow collapse rounded-[1.5rem] border border-base-300 shadow-xl">
+            <summary className="collapse-title text-lg font-semibold">
+              Voice setup
+            </summary>
+            <div className="collapse-content pt-0">
+              <VoiceSettings
+                languages={speech.languages}
+                language={speech.language}
+                onLanguageChange={speech.setLanguage}
+                voiceURI={speech.voiceURI}
+                onVoiceChange={speech.setVoiceURI}
+                voices={speech.voices}
+                voicesForLanguage={speech.voicesForLanguage}
+                rate={speech.rate}
+                onRateChange={speech.setRate}
+                pitch={speech.pitch}
+                onPitchChange={speech.setPitch}
+              />
+            </div>
+          </details>
         </section>
       </main>
     </div>

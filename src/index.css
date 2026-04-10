@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
-@plugin "daisyui" {
-  themes: nord --default, business, emerald;
-}
+@plugin "daisyui";
 
 @layer base {
   :root {

@@ -5,25 +5,32 @@
 .app-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 34%),
-    radial-gradient(circle at top right, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 28%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-base-200) 75%, transparent), var(--color-base-100));
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 32%),
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-secondary) 14%, transparent), transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-base-200) 68%, transparent), var(--color-base-100));
 }
 
 .app-frame {
-  width: min(1180px, calc(100% - 2rem));
+  width: min(980px, calc(100% - 1.5rem));
   margin: 0 auto;
-  padding: 1.5rem 0 3rem;
+  padding: 1rem 0 3rem;
 }
 
-.hero-grid {
-  display: grid;
-  gap: 1rem;
+.app-navbar {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 20;
+  margin-bottom: 1.5rem;
 }
 
 .glass-panel {
   background: color-mix(in srgb, var(--color-base-100) 86%, transparent);
   backdrop-filter: blur(20px);
+}
+
+.training-stack {
+  display: grid;
+  gap: 1rem;
 }
 
 .typing-textarea {
@@ -33,14 +40,8 @@
 }
 
 .source-textarea {
-  min-height: 14rem;
+  min-height: 11rem;
   line-height: 1.6;
-}
-
-.status-grid {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
 .metric-tile {
@@ -48,17 +49,24 @@
   background: color-mix(in srgb, var(--color-base-100) 92%, transparent);
 }
 
-.control-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
+.compact-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.panel-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-base-content) 56%, transparent);
 }
 
 @media (max-width: 768px) {
   .app-frame {
     width: min(100% - 1rem, 1180px);
-    padding-top: 1rem;
+    padding-top: 0.75rem;
   }
 
   .typing-textarea {

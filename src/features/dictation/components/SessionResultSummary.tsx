@@ -14,12 +14,10 @@ export function SessionResultSummary({
       <div className="rounded-box border border-dashed border-base-300 bg-base-200/40 p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
-              Session Results
-            </p>
+            <p className="panel-title">Results</p>
             <p className="text-sm text-base-content/75">No completed session yet</p>
           </div>
-          <div className="stat-value text-2xl">{historyCount}</div>
+          <div className="badge badge-outline">{historyCount} saved</div>
         </div>
       </div>
     )
@@ -29,10 +27,8 @@ export function SessionResultSummary({
     <div className="rounded-box border border-base-300 bg-base-200/60 p-4">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
-            Session Results
-          </p>
-          <h3 className="text-lg font-semibold">Latest completed run</h3>
+          <p className="panel-title">Results</p>
+          <h3 className="text-base font-semibold">Latest completed run</h3>
         </div>
         <div className="badge badge-outline">{historyCount} saved</div>
       </div>

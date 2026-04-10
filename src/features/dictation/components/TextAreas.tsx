@@ -24,14 +24,12 @@ export function TextAreas({
   sessionActive,
 }: TextAreasProps) {
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)]">
+    <div className="training-stack">
       <section className="glass-panel card border border-base-300 shadow-xl">
         <div className="card-body gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
-              Reference
-            </p>
-            <h2 className="card-title text-2xl">Source text</h2>
+            <p className="panel-title">Reference</p>
+            <h2 className="card-title text-xl">Source text</h2>
             <p className="text-sm text-base-content/70">
               Paste or edit the dictation prompt before you start.
             </p>
@@ -53,10 +51,8 @@ export function TextAreas({
         <div className="card-body gap-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary/80">
-                Practice
-              </p>
-              <h2 className="card-title text-2xl">Typing area</h2>
+              <p className="panel-title">Practice</p>
+              <h2 className="card-title text-xl">Typing area</h2>
               <p className="text-sm text-base-content/70">
                 Focus here, then press Enter to start the dictation session.
               </p>

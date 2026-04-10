@@ -19,28 +19,26 @@ export function SessionStatus({
 }: SessionStatusProps) {
   return (
     <>
-      <div className="status-grid">
-        <div className="metric-tile rounded-box p-3">
-          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Speech</p>
-          <p className="mt-2 text-lg font-semibold capitalize">{status}</p>
+      <div className="stats stats-vertical border border-base-300 bg-base-200/50 shadow-sm lg:stats-horizontal">
+        <div className="stat py-3">
+          <div className="stat-title">Speech</div>
+          <div className="stat-value text-lg capitalize">{status}</div>
         </div>
-        <div className="metric-tile rounded-box p-3">
-          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Session</p>
-          <p className="mt-2 text-lg font-semibold">{sessionActive ? 'Active' : 'Idle'}</p>
+        <div className="stat py-3">
+          <div className="stat-title">Session</div>
+          <div className="stat-value text-lg">{sessionActive ? 'Active' : 'Idle'}</div>
         </div>
-        <div className="metric-tile rounded-box p-3">
-          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Flow</p>
-          <p className="mt-2 text-lg font-semibold">
-            {awaitingChunkInput ? 'Waiting' : 'Ready'}
-          </p>
+        <div className="stat py-3">
+          <div className="stat-title">Flow</div>
+          <div className="stat-value text-lg">{awaitingChunkInput ? 'Waiting' : 'Ready'}</div>
         </div>
-        <div className="metric-tile rounded-box p-3">
-          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Events</p>
-          <p className="mt-2 text-lg font-semibold">{inputEventCount}</p>
+        <div className="stat py-3">
+          <div className="stat-title">Events</div>
+          <div className="stat-value text-lg">{inputEventCount}</div>
         </div>
-        <div className="metric-tile rounded-box p-3">
-          <p className="text-xs uppercase tracking-[0.22em] text-base-content/55">Keydowns</p>
-          <p className="mt-2 text-lg font-semibold">{keydownCount}</p>
+        <div className="stat py-3">
+          <div className="stat-title">Keydowns</div>
+          <div className="stat-value text-lg">{keydownCount}</div>
         </div>
       </div>
 
