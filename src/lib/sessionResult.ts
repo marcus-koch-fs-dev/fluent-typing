@@ -1,4 +1,4 @@
-import type { CapturedInputEvent } from '../input/inputCapture'
+import type { CapturedInputEvent } from './inputCapture'
 
 export type SessionMetrics = {
   accuracy: number

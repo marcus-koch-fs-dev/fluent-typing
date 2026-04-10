@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import type { SpeechStatus } from '../speech/SpeechEngine'
-import { isChunkComplete } from '../sessionProgress'
-import { splitIntoChunks } from '../splitIntoChunks'
+import type { SpeechStatus } from '../lib/SpeechEngine'
+import { isChunkComplete } from '../lib/sessionProgress'
+import { splitIntoChunks } from '../lib/splitIntoChunks'
 
 type UseDictationSessionOptions = {
   text: string

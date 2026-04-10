@@ -1,4 +1,4 @@
-import type { SpeechEngine, SpeechOptions, SpeechStatus } from './speech/SpeechEngine'
+import type { SpeechEngine, SpeechOptions, SpeechStatus } from './SpeechEngine'
 
 type DictationControllerEvents = {
   onStatusChange?: (status: SpeechStatus) => void

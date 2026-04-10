@@ -1,4 +1,4 @@
-import type { SpeechStatus } from '../speech/SpeechEngine'
+import type { SpeechStatus } from '../lib/SpeechEngine'
 
 type SessionStatusProps = {
   status: SpeechStatus

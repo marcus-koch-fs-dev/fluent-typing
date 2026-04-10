@@ -1,4 +1,4 @@
-import type { SpeechVoice } from '../speech/SpeechEngine'
+import type { SpeechVoice } from '../lib/SpeechEngine'
 
 type VoiceSettingsProps = {
   languages: string[]

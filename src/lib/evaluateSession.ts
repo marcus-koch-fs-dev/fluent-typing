@@ -1,5 +1,5 @@
-import { normalizeSessionText } from '../sessionProgress'
-import type { CapturedInputEvent } from '../input/inputCapture'
+import { normalizeSessionText } from './sessionProgress'
+import type { CapturedInputEvent } from './inputCapture'
 import type { SessionMetrics, SessionResult } from './sessionResult'
 
 type EvaluateSessionOptions = {

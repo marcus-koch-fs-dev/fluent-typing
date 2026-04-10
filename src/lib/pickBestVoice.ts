@@ -1,4 +1,4 @@
-import type { SpeechVoice } from '../speech/SpeechEngine'
+import type { SpeechVoice } from './SpeechEngine'
 
 export function pickBestVoice(
   voices: SpeechVoice[],
