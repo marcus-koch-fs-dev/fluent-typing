@@ -6,6 +6,7 @@ type TextAreasProps = {
   typedText: string
   onTypedTextChange: (value: string) => void
   onTypingKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void
+  sessionActive: boolean
 }
 
 export function TextAreas({
@@ -14,6 +15,7 @@ export function TextAreas({
   typedText,
   onTypedTextChange,
   onTypingKeyDown,
+  sessionActive,
 }: TextAreasProps) {
   return (
     <>
@@ -27,6 +29,7 @@ export function TextAreas({
         onChange={(event) => onTextChange(event.target.value)}
         placeholder="Paste your training text here..."
         spellCheck={false}
+        disabled={sessionActive}
       />
 
       <label htmlFor="typed-text" className="label">
@@ -38,7 +41,7 @@ export function TextAreas({
         value={typedText}
         onChange={(event) => onTypedTextChange(event.target.value)}
         onKeyDown={onTypingKeyDown}
-        placeholder="Press Enter or start typing to begin dictation..."
+        placeholder="Focus here, then press Enter to start the dictation session..."
         spellCheck={false}
       />
     </>

@@ -4,14 +4,35 @@ import { PlaybackControls } from './features/dictation/components/PlaybackContro
 import { SessionStatus } from './features/dictation/components/SessionStatus'
 import { TextAreas } from './features/dictation/components/TextAreas'
 import { VoiceSettings } from './features/dictation/components/VoiceSettings'
+import { useDictationSpeech } from './features/dictation/hooks/useDictationSpeech'
 import { useDictationSession } from './features/dictation/hooks/useDictationSession'
 import { trainingModes } from './features/dictation/modes'
+import { useLocalStorageState } from './shared/hooks/useLocalStorageState'
 import './App.css'
+
+const DEFAULT_TEXT =
+  'The clearest ideas arrive when your hands can keep up with your hearing.'
+const LOCAL_STORAGE_KEY = 'fluent-typing.current-text'
+const LOCAL_STORAGE_TYPING_KEY = 'fluent-typing.current-typing'
 
 function App() {
   const modeId = 'dictation'
   const activeMode = trainingModes.find((mode) => mode.id === modeId)
-  const session = useDictationSession()
+  const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
+  const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
+  const speech = useDictationSpeech()
+  const session = useDictationSession({
+    text,
+    typedText,
+    status: speech.status,
+    speak: speech.speak,
+    pause: speech.pause,
+    resume: speech.resume,
+    stop: speech.stop,
+    clearSpeechError: speech.clearError,
+    resetTypedText: () => setTypedText(''),
+  })
+  const error = session.error ?? speech.error
 
   return (
     <main className="shell">
@@ -24,39 +45,39 @@ function App() {
       <section className="panel">
         <ModeSelector modes={trainingModes} activeModeId={modeId} />
         <TextAreas
-          text={session.text}
-          onTextChange={session.setText}
-          typedText={session.typedText}
-          onTypedTextChange={session.setTypedText}
+          text={text}
+          onTextChange={setText}
+          typedText={typedText}
+          onTypedTextChange={setTypedText}
           onTypingKeyDown={session.handleTypingKeyDown}
+          sessionActive={session.sessionLocked}
         />
-        <ChunkSummary chunkCount={session.chunks.length} currentChunk={session.currentChunk} />
+        <ChunkSummary
+          chunkCount={session.chunks.length}
+          currentChunk={session.currentChunk}
+          awaitingChunkInput={session.awaitingChunkInput}
+        />
         <PlaybackControls
-          canStart={session.canStart}
-          isSpeaking={session.isSpeaking}
-          isPaused={session.isPaused}
-          onStart={session.startSession}
-          onPause={session.pauseSession}
-          onResume={session.resumeSession}
           onReset={session.resetSession}
         />
         <VoiceSettings
-          languages={session.languages}
-          language={session.language}
-          onLanguageChange={session.setLanguage}
-          voiceURI={session.voiceURI}
-          onVoiceChange={session.setVoiceURI}
-          voices={session.voices}
-          voicesForLanguage={session.voicesForLanguage}
-          rate={session.rate}
-          onRateChange={session.setRate}
-          pitch={session.pitch}
-          onPitchChange={session.setPitch}
+          languages={speech.languages}
+          language={speech.language}
+          onLanguageChange={speech.setLanguage}
+          voiceURI={speech.voiceURI}
+          onVoiceChange={speech.setVoiceURI}
+          voices={speech.voices}
+          voicesForLanguage={speech.voicesForLanguage}
+          rate={speech.rate}
+          onRateChange={speech.setRate}
+          pitch={speech.pitch}
+          onPitchChange={speech.setPitch}
         />
         <SessionStatus
-          status={session.status}
+          status={speech.status}
           sessionActive={session.sessionActive}
-          error={session.error}
+          awaitingChunkInput={session.awaitingChunkInput}
+          error={error}
         />
       </section>
     </main>
