@@ -66,7 +66,8 @@
   - Text is spoken in chunks.
   - Session starts on `Enter` or first real keystroke in the typing field.
   - Typing stays continuous in one input field.
-  - Evaluation happens only after the full dictation is finished.
+  - Playback advances chunk by chunk only after the typed input has reached the expected cumulative text for the current chunk.
+  - Final evaluation still belongs to the end of the session, but chunk progress is gated during playback.
 - `Motorik`:
   - Single letters, letter groups or short word groups.
   - Focus on finger memory, rhythm and repetition.
@@ -85,12 +86,14 @@
   - `Enter` in the typing field starts the session
   - First real keystroke can also start the session automatically
 - Playback flow:
-  - Chunks are for speech playback, not for live scoring
-  - Playback continues chunk by chunk until the full text is spoken
+  - Chunks are for speech playback and typed-progress gating, not for independent live scoring
+  - Each chunk is spoken in sequence
+  - The next chunk starts only after the continuous typing field matches the expected cumulative text up to the current chunk
   - Typing continues in a single text field across the full session
 - Evaluation:
-  - No live scoring during dictation mode
-  - Final evaluation only after the full text has been dictated and typed
+  - No per-keystroke scoring during dictation mode
+  - Chunk completion is used only to unlock the next playback step
+  - Final evaluation still happens only after the full text has been dictated and typed
 
 ## Next Implementation Steps
 1. Add a minimal mode structure with `Dictation` as the first concrete mode.
@@ -98,8 +101,8 @@
 3. Implement dictation session start rules:
    - `Enter`
    - first keystroke
-4. Play dictation chunks sequentially with a short transition delay.
-5. Keep user input separate from source text and reserve scoring for the end of the session.
+4. Play dictation chunks sequentially with chunk-to-chunk gating based on cumulative typed progress.
+5. Keep user input separate from source text and reserve scoring for the end of the session while using chunk completion only for playback control.
 6. Add `Motorik` on top of the same mode structure after dictation flow is stable.
 
 ## Critical Path (Implementation Order)
