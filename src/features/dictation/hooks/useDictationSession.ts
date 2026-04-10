@@ -13,6 +13,8 @@ type UseDictationSessionOptions = {
   stop: () => void
   clearSpeechError: () => void
   resetTypedText: () => void
+  onSessionStart?: () => void
+  onSessionComplete?: () => void
 }
 
 export function useDictationSession({
@@ -25,6 +27,8 @@ export function useDictationSession({
   stop,
   clearSpeechError,
   resetTypedText,
+  onSessionStart,
+  onSessionComplete,
 }: UseDictationSessionOptions) {
   const [error, setError] = useState<string | null>(null)
   const [currentChunkIndex, setCurrentChunkIndex] = useState(-1)
@@ -36,6 +40,8 @@ export function useDictationSession({
   const stopRef = useRef(stop)
   const clearSpeechErrorRef = useRef(clearSpeechError)
   const resetTypedTextRef = useRef(resetTypedText)
+  const onSessionStartRef = useRef(onSessionStart)
+  const onSessionCompleteRef = useRef(onSessionComplete)
   const chunks = useMemo(() => splitIntoChunks(text), [text])
 
   useEffect(() => {
@@ -45,7 +51,9 @@ export function useDictationSession({
     stopRef.current = stop
     clearSpeechErrorRef.current = clearSpeechError
     resetTypedTextRef.current = resetTypedText
-  }, [clearSpeechError, pause, resetTypedText, resume, speak, stop])
+    onSessionStartRef.current = onSessionStart
+    onSessionCompleteRef.current = onSessionComplete
+  }, [clearSpeechError, onSessionComplete, onSessionStart, pause, resetTypedText, resume, speak, stop])
 
   function speakChunk(index: number) {
     const nextChunk = chunks[index]
@@ -70,6 +78,7 @@ export function useDictationSession({
     const timeoutId = window.setTimeout(() => {
       if (currentChunkIndex >= chunks.length - 1) {
         setSessionActive(false)
+        onSessionCompleteRef.current?.()
         return
       }
 
@@ -105,6 +114,7 @@ export function useDictationSession({
     resetTypedTextRef.current()
     setSessionActive(true)
     setCurrentChunkIndex(0)
+    onSessionStartRef.current?.()
     speakChunk(0)
   }
 
