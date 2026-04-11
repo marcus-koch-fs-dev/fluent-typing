@@ -13,6 +13,7 @@ export default defineConfig({
       '@hooks': resolve(__dirname, 'src/hooks'),
       '@lib': resolve(__dirname, 'src/lib'),
       '@pages': resolve(__dirname, 'src/pages'),
+      '@providers': resolve(__dirname, 'src/providers'),
     },
   },
   test: {

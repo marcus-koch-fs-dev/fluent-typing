@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { ChunkSummary } from '@components/ChunkSummary'
 import { ModeSelector } from '@components/ModeSelector'
 import { PlaybackControls } from '@components/PlaybackControls'
@@ -11,61 +11,25 @@ import { useDictationSpeech } from '@hooks/useDictationSpeech'
 import { useInputCapture } from '@hooks/useInputCapture'
 import { useLocalStorageJsonState } from '@hooks/useLocalStorageJsonState'
 import { useLocalStorageState } from '@hooks/useLocalStorageState'
+import { useTheme } from '@hooks/useTheme'
 import { createSessionResult } from '@lib/evaluateSession'
 import type { SessionResult } from '@lib/sessionResult'
 import { trainingModes } from '@lib/modes'
+import type { ThemeName } from '@lib/themes'
 
 const DEFAULT_TEXT =
   'The clearest ideas arrive when your hands can keep up with your hearing.'
 const LOCAL_STORAGE_KEY = 'fluent-typing.current-text'
 const LOCAL_STORAGE_TYPING_KEY = 'fluent-typing.current-typing'
 const LOCAL_STORAGE_RESULTS_KEY = 'fluent-typing.session-results'
-const LOCAL_STORAGE_THEME_KEY = 'fluent-typing.theme'
 const LOCAL_STORAGE_SOURCE_VISIBILITY_KEY = 'fluent-typing.show-source-text'
-const THEMES = [
-  'light',
-  'dark',
-  'cupcake',
-  'bumblebee',
-  'emerald',
-  'corporate',
-  'synthwave',
-  'retro',
-  'cyberpunk',
-  'valentine',
-  'halloween',
-  'garden',
-  'forest',
-  'aqua',
-  'lofi',
-  'pastel',
-  'fantasy',
-  'wireframe',
-  'black',
-  'luxury',
-  'dracula',
-  'cmyk',
-  'autumn',
-  'business',
-  'acid',
-  'lemonade',
-  'night',
-  'coffee',
-  'winter',
-  'dim',
-  'nord',
-  'sunset',
-  'caramellatte',
-  'abyss',
-  'silk',
-] as const
 
 export function DictationPage() {
   const modeId = 'dictation'
   const activeMode = trainingModes.find((mode) => mode.id === modeId)
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
-  const [theme, setTheme] = useLocalStorageState(LOCAL_STORAGE_THEME_KEY, THEMES[0])
+  const { theme, themes, setTheme } = useTheme()
   const [showSourceText, setShowSourceText] = useLocalStorageState(
     LOCAL_STORAGE_SOURCE_VISIBILITY_KEY,
     'true',
@@ -113,18 +77,7 @@ export function DictationPage() {
   const error = session.error ?? speech.error
   const latestResult = sessionResults[0] ?? null
 
-  function applyTheme(nextTheme: string) {
-    document.documentElement.setAttribute('data-theme', nextTheme)
-    document.body.setAttribute('data-theme', nextTheme)
-    setTheme(nextTheme)
-  }
-
   const sourceTextVisible = showSourceText === 'true'
-
-  useEffect(() => {
-    applyTheme(theme)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme])
 
   return (
     <div className="app-shell bg-base-200 text-base-content transition-colors duration-300">
@@ -147,9 +100,9 @@ export function DictationPage() {
             <select
               className="select select-bordered select-sm w-40"
               value={theme}
-              onChange={(event) => applyTheme(event.target.value)}
+              onChange={(event) => setTheme(event.target.value as ThemeName)}
             >
-              {THEMES.map((entry) => (
+              {themes.map((entry) => (
                 <option key={entry} value={entry}>
                   {entry}
                 </option>
