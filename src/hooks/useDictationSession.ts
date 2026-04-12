@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import type { PlaybackMode } from '@lib/appSettings'
 import type { SpeechStatus } from '@lib/SpeechEngine'
 import { isChunkComplete } from '@lib/sessionProgress'
 import { splitIntoChunks } from '@lib/splitIntoChunks'
 
 type UseDictationSessionOptions = {
+  playbackMode: PlaybackMode
   text: string
   typedText: string
   status: SpeechStatus
@@ -18,6 +20,7 @@ type UseDictationSessionOptions = {
 }
 
 export function useDictationSession({
+  playbackMode,
   text,
   typedText,
   status,
@@ -34,6 +37,7 @@ export function useDictationSession({
   const [currentChunkIndex, setCurrentChunkIndex] = useState(-1)
   const [sessionActive, setSessionActive] = useState(false)
   const [sessionStarted, setSessionStarted] = useState(false)
+  const [allChunksSpoken, setAllChunksSpoken] = useState(false)
   const speakRef = useRef(speak)
   const pauseRef = useRef(pause)
   const resumeRef = useRef(resume)
@@ -64,7 +68,11 @@ export function useDictationSession({
     speakRef.current(nextChunk)
   }
 
-  const awaitingChunkInput = sessionActive && status === 'completed' && currentChunkIndex >= 0
+  const awaitingChunkInput =
+    playbackMode === 'chunk-gated' &&
+    sessionActive &&
+    status === 'completed' &&
+    currentChunkIndex >= 0
 
   useEffect(() => {
     if (!awaitingChunkInput || currentChunkIndex < 0) {
@@ -98,6 +106,59 @@ export function useDictationSession({
     }
   }, [awaitingChunkInput, chunks, currentChunkIndex, typedText])
 
+  useEffect(() => {
+    if (
+      playbackMode !== 'continuous' ||
+      !sessionActive ||
+      status !== 'completed' ||
+      currentChunkIndex < 0
+    ) {
+      return
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      if (currentChunkIndex >= chunks.length - 1) {
+        setAllChunksSpoken(true)
+        return
+      }
+
+      const nextChunkIndex = currentChunkIndex + 1
+      const nextChunk = chunks[nextChunkIndex]
+      if (!nextChunk) {
+        setAllChunksSpoken(true)
+        return
+      }
+
+      setCurrentChunkIndex(nextChunkIndex)
+      speakRef.current(nextChunk)
+    }, 0)
+
+    return () => {
+      window.clearTimeout(timeoutId)
+    }
+  }, [chunks, currentChunkIndex, playbackMode, sessionActive, status])
+
+  useEffect(() => {
+    if (
+      playbackMode !== 'continuous' ||
+      !sessionActive ||
+      !allChunksSpoken ||
+      currentChunkIndex < 0 ||
+      !isChunkComplete(typedText, chunks, currentChunkIndex)
+    ) {
+      return
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setSessionActive(false)
+      onSessionCompleteRef.current?.()
+    }, 0)
+
+    return () => {
+      window.clearTimeout(timeoutId)
+    }
+  }, [allChunksSpoken, chunks, currentChunkIndex, playbackMode, sessionActive, typedText])
+
   function startSession() {
     if (sessionStarted) {
       return
@@ -113,6 +174,7 @@ export function useDictationSession({
     setSessionStarted(true)
     resetTypedTextRef.current()
     setSessionActive(true)
+    setAllChunksSpoken(false)
     setCurrentChunkIndex(0)
     onSessionStartRef.current?.()
     speakChunk(0)
@@ -129,6 +191,7 @@ export function useDictationSession({
   function resetSession() {
     setSessionStarted(false)
     setSessionActive(false)
+    setAllChunksSpoken(false)
     setCurrentChunkIndex(-1)
     resetTypedTextRef.current()
     setError(null)
@@ -158,6 +221,7 @@ export function useDictationSession({
     isPaused,
     canStart,
     awaitingChunkInput,
+    playbackMode,
     sessionLocked,
     startSession,
     pauseSession,

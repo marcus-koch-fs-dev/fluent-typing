@@ -48,6 +48,7 @@ export function DictationPage() {
   })
   const speech = useDictationSpeech()
   const session = useDictationSession({
+    playbackMode: settings.playbackMode,
     text,
     typedText,
     status: speech.status,
