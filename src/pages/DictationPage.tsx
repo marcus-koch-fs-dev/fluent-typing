@@ -32,7 +32,7 @@ export function DictationPage() {
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
   const { theme, themes, setTheme } = useTheme()
-  const { openSettings } = useAppSettings()
+  const { openSettings, settings } = useAppSettings()
   const [showSourceText, setShowSourceText] = useLocalStorageState(
     LOCAL_STORAGE_SOURCE_VISIBILITY_KEY,
     'true',
@@ -142,6 +142,12 @@ export function DictationPage() {
             showSourceText={sourceTextVisible}
             onToggleSourceText={() => setShowSourceText(sourceTextVisible ? 'false' : 'true')}
             sessionActive={session.sessionLocked}
+            textAppearance={{
+              sourceFontFamily: settings.sourceFontFamily,
+              sourceFontSize: settings.sourceFontSize,
+              typingFontFamily: settings.typingFontFamily,
+              typingFontSize: settings.typingFontSize,
+            }}
           />
 
           <div className="compact-grid">

@@ -1,4 +1,5 @@
-import type { FormEvent, KeyboardEvent } from 'react'
+import type { CSSProperties, FormEvent, KeyboardEvent } from 'react'
+import { getTextareaFontStack, type TextAppearanceSettings } from '@lib/appSettings'
 
 type TextAreasProps = {
   text: string
@@ -12,6 +13,7 @@ type TextAreasProps = {
   showSourceText: boolean
   onToggleSourceText: () => void
   sessionActive: boolean
+  textAppearance: TextAppearanceSettings
 }
 
 export function TextAreas({
@@ -26,7 +28,17 @@ export function TextAreas({
   showSourceText,
   onToggleSourceText,
   sessionActive,
+  textAppearance,
 }: TextAreasProps) {
+  const sourceTextStyle: CSSProperties = {
+    fontFamily: getTextareaFontStack(textAppearance.sourceFontFamily),
+    fontSize: `${textAppearance.sourceFontSize}rem`,
+  }
+  const typingTextStyle: CSSProperties = {
+    fontFamily: getTextareaFontStack(textAppearance.typingFontFamily),
+    fontSize: `${textAppearance.typingFontSize}rem`,
+  }
+
   return (
     <div className="training-stack">
       {showSourceText ? (
@@ -52,6 +64,7 @@ export function TextAreas({
             <textarea
               id="dictation-text"
               className="source-textarea textarea textarea-bordered w-full bg-base-100/80 text-base leading-7 shadow-inner"
+              style={sourceTextStyle}
               value={text}
               onChange={(event) => onTextChange(event.target.value)}
               placeholder="Paste your training text here..."
@@ -100,6 +113,7 @@ export function TextAreas({
           <textarea
             id="typed-text"
             className="typing-textarea textarea textarea-bordered w-full bg-base-100/90 font-medium shadow-inner"
+            style={typingTextStyle}
             value={typedText}
             onChange={(event) => onTypedTextChange(event.target.value)}
             onKeyDown={onTypingKeyDown}

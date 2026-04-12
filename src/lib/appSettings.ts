@@ -34,3 +34,14 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   typingFontFamily: 'ibm-plex-sans',
   typingFontSize: 1.05,
 }
+
+const FONT_STACKS: Record<TextareaFontFamily, string> = {
+  'atkinson-hyperlegible': '"Atkinson Hyperlegible", "Arial", sans-serif',
+  georgia: '"Georgia", serif',
+  'ibm-plex-sans': '"IBM Plex Sans", "Segoe UI", sans-serif',
+  'jetbrains-mono': '"JetBrains Mono", "SFMono-Regular", monospace',
+}
+
+export function getTextareaFontStack(fontFamily: TextareaFontFamily) {
+  return FONT_STACKS[fontFamily]
+}
