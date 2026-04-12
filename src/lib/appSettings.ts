@@ -1,0 +1,33 @@
+export const PLAYBACK_MODES = ['chunk-gated', 'continuous'] as const
+
+export type PlaybackMode = (typeof PLAYBACK_MODES)[number]
+
+export const TEXTAREA_FONT_OPTIONS = [
+  { value: 'ibm-plex-sans', label: 'IBM Plex Sans' },
+  { value: 'georgia', label: 'Georgia' },
+  { value: 'jetbrains-mono', label: 'JetBrains Mono' },
+  { value: 'atkinson-hyperlegible', label: 'Atkinson Hyperlegible' },
+] as const
+
+export type TextareaFontFamily = (typeof TEXTAREA_FONT_OPTIONS)[number]['value']
+
+export type TextAppearanceSettings = {
+  sourceFontFamily: TextareaFontFamily
+  sourceFontSize: number
+  typingFontFamily: TextareaFontFamily
+  typingFontSize: number
+}
+
+export type AppSettings = {
+  playbackMode: PlaybackMode
+} & TextAppearanceSettings
+
+export const APP_SETTINGS_STORAGE_KEY = 'fluent-typing.app-settings'
+
+export const DEFAULT_APP_SETTINGS: AppSettings = {
+  playbackMode: 'chunk-gated',
+  sourceFontFamily: 'ibm-plex-sans',
+  sourceFontSize: 1,
+  typingFontFamily: 'ibm-plex-sans',
+  typingFontSize: 1.05,
+}

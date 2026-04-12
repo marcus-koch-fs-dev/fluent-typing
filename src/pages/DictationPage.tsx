@@ -4,8 +4,10 @@ import { ModeSelector } from '@components/ModeSelector'
 import { PlaybackControls } from '@components/PlaybackControls'
 import { SessionResultSummary } from '@components/SessionResultSummary'
 import { SessionStatus } from '@components/SessionStatus'
+import { SettingsBackdrop } from '@components/SettingsBackdrop'
 import { TextAreas } from '@components/TextAreas'
 import { VoiceSettings } from '@components/VoiceSettings'
+import { useAppSettings } from '@providers/AppSettingsProvider'
 import { useDictationSession } from '@hooks/useDictationSession'
 import { useDictationSpeech } from '@hooks/useDictationSpeech'
 import { useInputCapture } from '@hooks/useInputCapture'
@@ -30,6 +32,7 @@ export function DictationPage() {
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
   const { theme, themes, setTheme } = useTheme()
+  const { openSettings } = useAppSettings()
   const [showSourceText, setShowSourceText] = useLocalStorageState(
     LOCAL_STORAGE_SOURCE_VISIBILITY_KEY,
     'true',
@@ -97,6 +100,9 @@ export function DictationPage() {
           <div className="flex flex-none flex-wrap items-center justify-end gap-2">
             <ModeSelector modes={trainingModes} activeModeId={modeId} />
             <PlaybackControls onReset={session.resetSession} />
+            <button type="button" className="btn btn-sm btn-ghost" onClick={openSettings}>
+              Settings
+            </button>
             <select
               className="select select-bordered select-sm w-40"
               value={theme}
@@ -179,6 +185,7 @@ export function DictationPage() {
           </details>
         </section>
       </main>
+      <SettingsBackdrop />
     </div>
   )
 }
