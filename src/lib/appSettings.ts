@@ -23,6 +23,9 @@ export type AppSettings = {
 } & TextAppearanceSettings
 
 export const APP_SETTINGS_STORAGE_KEY = 'fluent-typing.app-settings'
+export const FONT_SIZE_MIN = 0.85
+export const FONT_SIZE_MAX = 1.55
+export const FONT_SIZE_STEP = 0.05
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   playbackMode: 'chunk-gated',
