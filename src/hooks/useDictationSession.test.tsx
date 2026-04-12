@@ -105,4 +105,35 @@ describe('useDictationSession', () => {
 
     vi.useRealTimers()
   })
+
+  it('repeats the current chunk without changing the chunk index', () => {
+    const speak = vi.fn()
+
+    const { result } = renderHook(() =>
+      useDictationSession({
+        playbackMode: 'chunk-gated',
+        text: 'Alpha. Beta.',
+        typedText: '',
+        status: 'idle',
+        speak,
+        pause: vi.fn(),
+        resume: vi.fn(),
+        stop: vi.fn(),
+        clearSpeechError: vi.fn(),
+        resetTypedText: vi.fn(),
+      }),
+    )
+
+    act(() => {
+      result.current.startSession()
+    })
+
+    act(() => {
+      result.current.repeatCurrentChunk()
+    })
+
+    expect(result.current.currentChunk).toBe('Alpha.')
+    expect(speak).toHaveBeenNthCalledWith(1, 'Alpha.')
+    expect(speak).toHaveBeenNthCalledWith(2, 'Alpha.')
+  })
 })

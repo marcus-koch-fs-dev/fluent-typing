@@ -13,6 +13,7 @@ import { useDictationSpeech } from '@hooks/useDictationSpeech'
 import { useInputCapture } from '@hooks/useInputCapture'
 import { useLocalStorageJsonState } from '@hooks/useLocalStorageJsonState'
 import { useLocalStorageState } from '@hooks/useLocalStorageState'
+import { useSessionHotkeys } from '@hooks/useSessionHotkeys'
 import { useTheme } from '@hooks/useTheme'
 import { createSessionResult } from '@lib/evaluateSession'
 import type { SessionResult } from '@lib/sessionResult'
@@ -77,6 +78,10 @@ export function DictationPage() {
 
       setSessionResults((currentResults) => [result, ...currentResults].slice(0, 25))
     },
+  })
+  useSessionHotkeys({
+    sessionActive: session.sessionActive,
+    onRepeatChunk: session.repeatCurrentChunk,
   })
   const error = session.error ?? speech.error
   const latestResult = sessionResults[0] ?? null

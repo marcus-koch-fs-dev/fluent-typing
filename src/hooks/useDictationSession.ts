@@ -184,6 +184,15 @@ export function useDictationSession({
     pauseRef.current()
   }
 
+  function repeatCurrentChunk() {
+    if (!sessionActive || currentChunkIndex < 0) {
+      return
+    }
+
+    clearSpeechErrorRef.current()
+    speakChunk(currentChunkIndex)
+  }
+
   function resumeSession() {
     resumeRef.current()
   }
@@ -225,6 +234,7 @@ export function useDictationSession({
     sessionLocked,
     startSession,
     pauseSession,
+    repeatCurrentChunk,
     resumeSession,
     resetSession,
     handleTypingKeyDown,
