@@ -16,27 +16,27 @@ export function SessionStatus({
   const flowLabel = awaitingChunkInput ? 'Waiting for match' : sessionActive ? 'In progress' : 'Ready'
 
   return (
-    <>
-      <div className="stats stats-vertical border border-base-300 bg-base-200/50 shadow-sm md:stats-horizontal">
-        <div className="stat py-3">
-          <div className="stat-title">Speech</div>
-          <div className="stat-value text-lg capitalize">{status}</div>
+    <div className="space-y-3">
+      <div className="detail-grid">
+        <div className="detail-card">
+          <p className="panel-title">Speech</p>
+          <p className="detail-value capitalize">{status}</p>
         </div>
-        <div className="stat py-3">
-          <div className="stat-title">Session</div>
-          <div className="stat-value text-lg">{sessionActive ? 'Active' : 'Idle'}</div>
+        <div className="detail-card">
+          <p className="panel-title">Session</p>
+          <p className="detail-value">{sessionActive ? 'Active' : 'Idle'}</p>
         </div>
-        <div className="stat py-3">
-          <div className="stat-title">Flow</div>
-          <div className="stat-value text-lg">{flowLabel}</div>
+        <div className="detail-card">
+          <p className="panel-title">Flow</p>
+          <p className="detail-value">{flowLabel}</p>
         </div>
       </div>
 
       {error ? (
-        <p className="alert alert-error mt-4" role="alert">
+        <p className="detail-error" role="alert">
           {error}
         </p>
       ) : null}
-    </>
+    </div>
   )
 }

@@ -1,13 +1,8 @@
 import { useRef } from 'react'
-import { ChunkSummary } from '@components/ChunkSummary'
-import { ModeSelector } from '@components/ModeSelector'
 import { PlaybackControls } from '@components/PlaybackControls'
-import { SessionResultSummary } from '@components/SessionResultSummary'
-import { SessionStatus } from '@components/SessionStatus'
 import { SettingsBackdrop } from '@components/SettingsBackdrop'
 import { TextAreas } from '@components/TextAreas'
-import { VoiceSettings } from '@components/VoiceSettings'
-import { useAppSettings } from '@providers/AppSettingsProvider'
+import { useAppSettings } from '@providers/AppSettingsContext'
 import { useDictationSession } from '@hooks/useDictationSession'
 import { useDictationSpeech } from '@hooks/useDictationSpeech'
 import { useInputCapture } from '@hooks/useInputCapture'
@@ -17,8 +12,6 @@ import { useSessionHotkeys } from '@hooks/useSessionHotkeys'
 import { useTheme } from '@hooks/useTheme'
 import { createSessionResult } from '@lib/evaluateSession'
 import type { SessionResult } from '@lib/sessionResult'
-import { trainingModes } from '@lib/modes'
-import type { ThemeName } from '@lib/themes'
 
 const DEFAULT_TEXT =
   'The clearest ideas arrive when your hands can keep up with your hearing.'
@@ -28,8 +21,6 @@ const LOCAL_STORAGE_RESULTS_KEY = 'fluent-typing.session-results'
 const LOCAL_STORAGE_SOURCE_VISIBILITY_KEY = 'fluent-typing.show-source-text'
 
 export function DictationPage() {
-  const modeId = 'dictation'
-  const activeMode = trainingModes.find((mode) => mode.id === modeId)
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
   const { theme, themes, setTheme } = useTheme()
@@ -87,52 +78,67 @@ export function DictationPage() {
   const latestResult = sessionResults[0] ?? null
 
   const sourceTextVisible = showSourceText === 'true'
+  const flowLabel = session.awaitingChunkInput
+    ? 'Waiting for match'
+    : session.sessionActive
+      ? 'In progress'
+      : 'Ready'
 
   return (
-    <div className="app-shell bg-base-200 text-base-content transition-colors duration-300">
+    <div className="app-shell text-base-content transition-colors duration-300">
       <main className="app-frame">
-        <div className="app-navbar navbar glass-panel rounded-box border border-base-300 shadow-xl">
-          <div className="flex-1">
+        <div className="app-toolbar">
+          <div className="app-toolbar__identity">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-base-content/60">
+              <p className="panel-title">
                 Typing Trainer
               </p>
-              <h1 className="text-2xl font-black tracking-tight sm:text-3xl">
+              <h1 className="app-title">
                 Fluent Typing
               </h1>
             </div>
           </div>
 
-          <div className="flex flex-none flex-wrap items-center justify-end gap-2">
-            <ModeSelector modes={trainingModes} activeModeId={modeId} />
+          <div className="app-toolbar__actions">
             <PlaybackControls onReset={session.resetSession} />
-            <button type="button" className="btn btn-sm btn-ghost" onClick={openSettings}>
-              Settings
-            </button>
-            <select
-              className="select select-bordered select-sm w-40"
-              value={theme}
-              onChange={(event) => setTheme(event.target.value as ThemeName)}
+            <button
+              type="button"
+              className="utility-button"
+              onClick={() => setShowSourceText(sourceTextVisible ? 'false' : 'true')}
             >
-              {themes.map((entry) => (
-                <option key={entry} value={entry}>
-                  {entry}
-                </option>
-              ))}
-            </select>
+              {sourceTextVisible ? 'Hide text' : 'Show text'}
+            </button>
+            <button
+              type="button"
+              className="utility-button utility-button-icon"
+              onClick={openSettings}
+              aria-label="Open settings"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="toolbar-icon"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="3.25" />
+                <path d="M12 2.75v2.1" />
+                <path d="M12 19.15v2.1" />
+                <path d="m4.93 4.93 1.49 1.49" />
+                <path d="m17.58 17.58 1.49 1.49" />
+                <path d="M2.75 12h2.1" />
+                <path d="M19.15 12h2.1" />
+                <path d="m4.93 19.07 1.49-1.49" />
+                <path d="m17.58 6.42 1.49-1.49" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <section className="space-y-4">
-          <header className="glass-panel rounded-[1.75rem] border border-base-300 px-6 py-6 shadow-xl">
-            <div className="max-w-3xl space-y-3">
-              <div className="badge badge-primary badge-outline">Dictation mode</div>
-              <p className="text-base leading-7 text-base-content/75 sm:text-lg">
-                {activeMode?.description}
-              </p>
-            </div>
-          </header>
-
+        <section className="page-stack">
           <TextAreas
             text={text}
             onTextChange={setText}
@@ -154,50 +160,36 @@ export function DictationPage() {
               typingFontFamily: settings.typingFontFamily,
               typingFontSize: settings.typingFontSize,
             }}
+            metrics={{
+              wpm: latestResult?.metrics.wpm ?? null,
+              errorCount: latestResult?.metrics.errorCount ?? null,
+              flowLabel,
+              currentChunk: session.currentChunk,
+              error,
+            }}
           />
-
-          <div className="compact-grid">
-            <ChunkSummary
-              chunkCount={session.chunks.length}
-              currentChunk={session.currentChunk}
-              awaitingChunkInput={session.awaitingChunkInput}
-            />
-            <SessionResultSummary result={latestResult} historyCount={sessionResults.length} />
-          </div>
-
-          <div className="glass-panel rounded-[1.5rem] border border-base-300 p-4 shadow-xl">
-            <div className="mb-4">
-              <p className="panel-title">Session Status</p>
-            </div>
-            <SessionStatus
-              status={speech.status}
-              sessionActive={session.sessionActive}
-              awaitingChunkInput={session.awaitingChunkInput}
-              error={error}
-            />
-          </div>
-
-          <details className="glass-panel collapse-arrow collapse rounded-[1.5rem] border border-base-300 shadow-xl">
-            <summary className="collapse-title text-lg font-semibold">Voice setup</summary>
-            <div className="collapse-content pt-0">
-              <VoiceSettings
-                languages={speech.languages}
-                language={speech.language}
-                onLanguageChange={speech.setLanguage}
-                voiceURI={speech.voiceURI}
-                onVoiceChange={speech.setVoiceURI}
-                voices={speech.voices}
-                voicesForLanguage={speech.voicesForLanguage}
-                rate={speech.rate}
-                onRateChange={speech.setRate}
-                pitch={speech.pitch}
-                onPitchChange={speech.setPitch}
-              />
-            </div>
-          </details>
         </section>
       </main>
-      <SettingsBackdrop />
+      <SettingsBackdrop
+        theme={theme}
+        themes={themes}
+        onThemeChange={setTheme}
+        latestResult={latestResult}
+        historyCount={sessionResults.length}
+        speech={{
+          languages: speech.languages,
+          language: speech.language,
+          onLanguageChange: speech.setLanguage,
+          voiceURI: speech.voiceURI,
+          onVoiceChange: speech.setVoiceURI,
+          voices: speech.voices,
+          voicesForLanguage: speech.voicesForLanguage,
+          rate: speech.rate,
+          onRateChange: speech.setRate,
+          pitch: speech.pitch,
+          onPitchChange: speech.setPitch,
+        }}
+      />
     </div>
   )
 }

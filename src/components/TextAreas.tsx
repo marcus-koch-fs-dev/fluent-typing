@@ -14,6 +14,13 @@ type TextAreasProps = {
   onToggleSourceText: () => void
   sessionActive: boolean
   textAppearance: TextAppearanceSettings
+  metrics: {
+    wpm: number | null
+    errorCount: number | null
+    flowLabel: string
+    currentChunk: string | null
+    error: string | null
+  }
 }
 
 export function TextAreas({
@@ -29,6 +36,7 @@ export function TextAreas({
   onToggleSourceText,
   sessionActive,
   textAppearance,
+  metrics,
 }: TextAreasProps) {
   const sourceTextStyle: CSSProperties = {
     fontFamily: getTextareaFontStack(textAppearance.sourceFontFamily),
@@ -42,19 +50,16 @@ export function TextAreas({
   return (
     <div className="training-stack">
       {showSourceText ? (
-        <section className="glass-panel card border border-base-300 shadow-xl">
-          <div className="card-body gap-4">
-            <div className="flex items-start justify-between gap-4">
+        <section className="secondary-panel">
+          <div className="panel-body panel-body-compact">
+            <div className="section-header">
               <div>
                 <p className="panel-title">Reference</p>
-                <h2 className="card-title text-xl">Source text</h2>
-                <p className="text-sm text-base-content/70">
-                  Paste or edit the dictation prompt before you start.
-                </p>
+                <h2 className="panel-heading">Source text</h2>
               </div>
               <button
                 type="button"
-                className="btn btn-ghost btn-xs text-base-content/70"
+                className="utility-button utility-button-subtle"
                 onClick={onToggleSourceText}
               >
                 Hide
@@ -63,7 +68,7 @@ export function TextAreas({
 
             <textarea
               id="dictation-text"
-              className="source-textarea textarea textarea-bordered w-full bg-base-100/80 text-base leading-7 shadow-inner"
+              className="source-textarea text-surface"
               style={sourceTextStyle}
               value={text}
               onChange={(event) => onTextChange(event.target.value)}
@@ -74,18 +79,16 @@ export function TextAreas({
           </div>
         </section>
       ) : (
-        <section className="glass-panel card border border-dashed border-base-300 shadow-sm">
-          <div className="card-body gap-2 py-4">
-            <div className="flex items-center justify-between gap-3">
+        <section className="secondary-panel secondary-panel-collapsed">
+          <div className="panel-body panel-body-compact py-4">
+            <div className="section-header">
               <div>
                 <p className="panel-title">Reference</p>
-                <p className="text-sm text-base-content/70">
-                  Source text is hidden for a cleaner dictation run.
-                </p>
+                <h2 className="panel-heading">Source text hidden</h2>
               </div>
               <button
                 type="button"
-                className="btn btn-outline btn-xs"
+                className="utility-button"
                 onClick={onToggleSourceText}
               >
                 Show
@@ -95,24 +98,21 @@ export function TextAreas({
         </section>
       )}
 
-      <section className="glass-panel card border border-primary/20 shadow-2xl">
-        <div className="card-body gap-4">
-          <div className="flex items-start justify-between gap-4">
+      <section className="focus-panel">
+        <div className="panel-body gap-5">
+          <div className="section-header">
             <div>
               <p className="panel-title">Practice</p>
-              <h2 className="card-title text-xl">Typing area</h2>
-              <p className="text-sm text-base-content/70">
-                Focus here, then press Enter to start the dictation session.
-              </p>
+              <h2 className="focus-heading">Typing area</h2>
             </div>
-            <div className="badge badge-primary badge-outline">
+            <div className="status-pill">
               {sessionActive ? 'Locked source' : 'Ready'}
             </div>
           </div>
 
           <textarea
             id="typed-text"
-            className="typing-textarea textarea textarea-bordered w-full bg-base-100/90 font-medium shadow-inner"
+            className="typing-textarea text-surface text-surface-primary"
             style={typingTextStyle}
             value={typedText}
             onChange={(event) => onTypedTextChange(event.target.value)}
@@ -123,6 +123,42 @@ export function TextAreas({
             placeholder="Type what you hear..."
             spellCheck={false}
           />
+
+          <div className="typing-meta">
+            <div className="typing-meta__row">
+              <span className="meta-chip">
+                WPM
+                <strong>{metrics.wpm ?? '—'}</strong>
+              </span>
+              <span className="meta-chip">
+                Errors
+                <strong>{metrics.errorCount ?? '—'}</strong>
+              </span>
+              <span className="meta-chip meta-chip-flow">
+                Flow
+                <strong>{metrics.flowLabel}</strong>
+              </span>
+              <span className="meta-shortcut">
+                Repeat
+                {' '}
+                <kbd className="shortcut-key">Shift</kbd>
+                {' + '}
+                <kbd className="shortcut-key">Backspace</kbd>
+              </span>
+            </div>
+
+            {metrics.currentChunk ? (
+              <p className="chunk-inline">
+                {metrics.currentChunk}
+              </p>
+            ) : null}
+
+            {metrics.error ? (
+              <p className="inline-error" role="alert">
+                {metrics.error}
+              </p>
+            ) : null}
+          </div>
         </div>
       </section>
     </div>

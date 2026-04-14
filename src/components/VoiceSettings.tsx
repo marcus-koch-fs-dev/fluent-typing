@@ -29,7 +29,7 @@ export function VoiceSettings({
 }: VoiceSettingsProps) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      <label className="form-control">
+      <label className="form-control gap-2">
         <span className="label-text mb-2 font-semibold">Language</span>
         <select
           className="select select-bordered w-full"
@@ -45,7 +45,7 @@ export function VoiceSettings({
         </select>
       </label>
 
-      <label className="form-control">
+      <label className="form-control gap-2">
         <span className="label-text mb-2 font-semibold">Voice</span>
         <select
           className="select select-bordered w-full"
@@ -65,7 +65,7 @@ export function VoiceSettings({
         </select>
       </label>
 
-      <label className="form-control">
+      <label className="form-control gap-2">
         <span className="label-text mb-2 font-semibold">Rate: {rate.toFixed(2)}</span>
         <input
           className="range range-primary"
@@ -78,7 +78,7 @@ export function VoiceSettings({
         />
       </label>
 
-      <label className="form-control">
+      <label className="form-control gap-2">
         <span className="label-text mb-2 font-semibold">Pitch: {pitch.toFixed(2)}</span>
         <input
           className="range range-secondary"
