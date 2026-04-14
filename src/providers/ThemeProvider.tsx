@@ -1,14 +1,7 @@
-import { createContext, useEffect, type PropsWithChildren } from 'react'
+import { useEffect, type PropsWithChildren } from 'react'
 import { useLocalStorageState } from '@hooks/useLocalStorageState'
 import { THEMES, THEME_STORAGE_KEY, type ThemeName } from '@lib/themes'
-
-type ThemeContextValue = {
-  theme: ThemeName
-  themes: readonly ThemeName[]
-  setTheme: (theme: ThemeName) => void
-}
-
-export const ThemeContext = createContext<ThemeContextValue | null>(null)
+import { ThemeContext } from '@providers/ThemeContext'
 
 export function ThemeProvider({ children }: PropsWithChildren) {
   const [theme, setThemeState] = useLocalStorageState(THEME_STORAGE_KEY, THEMES[0])

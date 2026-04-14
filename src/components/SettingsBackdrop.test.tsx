@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { APP_SETTINGS_STORAGE_KEY, DEFAULT_APP_SETTINGS } from '@lib/appSettings'
-import { useAppSettings } from '@providers/AppSettingsProvider'
+import { useAppSettings } from '@providers/AppSettingsContext'
 import { AppProviders } from '@providers/AppProviders'
 import { SettingsBackdrop } from './SettingsBackdrop'
 

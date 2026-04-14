@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { useSessionHotkeys } from './useSessionHotkeys'
 
 describe('useSessionHotkeys', () => {
-  it('repeats the current chunk on F6 while the session is active', () => {
+  it('repeats the current chunk on Shift+Backspace while the session is active', () => {
     const onRepeatChunk = vi.fn()
 
     renderHook(() =>
@@ -13,12 +13,12 @@ describe('useSessionHotkeys', () => {
       }),
     )
 
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F6' }))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', shiftKey: true }))
 
     expect(onRepeatChunk).toHaveBeenCalledTimes(1)
   })
 
-  it('ignores F6 when there is no active session', () => {
+  it('ignores Shift+Backspace when there is no active session', () => {
     const onRepeatChunk = vi.fn()
 
     renderHook(() =>
@@ -28,7 +28,22 @@ describe('useSessionHotkeys', () => {
       }),
     )
 
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F6' }))
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', shiftKey: true }))
+
+    expect(onRepeatChunk).not.toHaveBeenCalled()
+  })
+
+  it('ignores a plain Backspace press', () => {
+    const onRepeatChunk = vi.fn()
+
+    renderHook(() =>
+      useSessionHotkeys({
+        sessionActive: true,
+        onRepeatChunk,
+      }),
+    )
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace' }))
 
     expect(onRepeatChunk).not.toHaveBeenCalled()
   })

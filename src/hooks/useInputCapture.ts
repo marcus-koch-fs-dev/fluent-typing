@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useState, type FormEvent, type KeyboardEvent } from 'react'
 import {
   createInputCaptureBuffer,
   type CapturedInputEvent,
@@ -7,6 +7,10 @@ import {
 type UseInputCaptureOptions = {
   value: string
   onValueChange: (value: string) => void
+}
+
+function getEventTimestamp() {
+  return performance.now()
 }
 
 function createEmptyEvent(type: CapturedInputEvent['type'], value: string) {
@@ -28,20 +32,20 @@ function createEmptyEvent(type: CapturedInputEvent['type'], value: string) {
 }
 
 export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions) {
-  const bufferRef = useRef(createInputCaptureBuffer(() => Date.now()))
+  const [buffer] = useState(() => createInputCaptureBuffer(getEventTimestamp))
   const [eventCount, setEventCount] = useState(0)
   const [keydownCount, setKeydownCount] = useState(0)
   const [lastTimestamp, setLastTimestamp] = useState<number | null>(null)
 
   function syncSummary() {
-    const summary = bufferRef.current.getSummary()
+    const summary = buffer.getSummary()
     setEventCount(summary.eventCount)
     setKeydownCount(summary.keydownCount)
     setLastTimestamp(summary.lastTimestamp)
   }
 
   function captureEvent(event: Omit<CapturedInputEvent, 'timestamp'>) {
-    bufferRef.current.record(event)
+    buffer.record(event)
     syncSummary()
   }
 
@@ -106,7 +110,7 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
   }
 
   function resetCapture() {
-    bufferRef.current.clear()
+    buffer.clear()
     setEventCount(0)
     setKeydownCount(0)
     setLastTimestamp(null)
@@ -117,7 +121,7 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
     eventCount,
     keydownCount,
     lastTimestamp,
-    getCapturedEvents: () => bufferRef.current.getEvents(),
+    getCapturedEvents: () => buffer.getEvents(),
     handleChange,
     handleKeyDown,
     handleBeforeInput,

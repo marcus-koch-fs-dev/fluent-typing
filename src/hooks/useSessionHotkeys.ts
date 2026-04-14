@@ -15,18 +15,25 @@ export function useSessionHotkeys({
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== 'F6') {
+      if (
+        event.key !== 'Backspace' ||
+        !event.shiftKey ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      ) {
         return
       }
 
       event.preventDefault()
+      event.stopPropagation()
       onRepeatChunk()
     }
 
-    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', handleKeyDown, true)
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', handleKeyDown, true)
     }
   }, [onRepeatChunk, sessionActive])
 }
