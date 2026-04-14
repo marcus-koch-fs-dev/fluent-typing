@@ -1,10 +1,18 @@
 import { createContext } from 'react'
-import type { ThemeName } from '@lib/themes'
+import type {
+  CustomThemeSlotId,
+  ThemeOption,
+  ThemeScheme,
+  ThemeSelectionId,
+} from '@lib/themes'
 
 export type ThemeContextValue = {
-  theme: ThemeName
-  themes: readonly ThemeName[]
-  setTheme: (theme: ThemeName) => void
+  theme: ThemeSelectionId
+  themes: readonly ThemeOption[]
+  activeScheme: ThemeScheme
+  setTheme: (theme: ThemeSelectionId) => void
+  updateActiveTheme: (nextScheme: Partial<ThemeScheme>) => void
+  saveCustomTheme: (slotId: CustomThemeSlotId) => void
 }
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null)

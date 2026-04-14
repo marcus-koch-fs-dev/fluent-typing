@@ -8,13 +8,21 @@ import {
 import { VoiceSettings } from '@components/VoiceSettings'
 import { useAppSettings } from '@providers/AppSettingsContext'
 import type { SessionResult } from '@lib/sessionResult'
-import type { ThemeName } from '@lib/themes'
 import type { SpeechVoice } from '@lib/SpeechEngine'
+import type {
+  CustomThemeSlotId,
+  ThemeOption,
+  ThemeScheme,
+  ThemeSelectionId,
+} from '@lib/themes'
 
 type SettingsBackdropProps = {
-  theme: ThemeName
-  themes: ThemeName[]
-  onThemeChange: (value: ThemeName) => void
+  theme: ThemeSelectionId
+  themes: readonly ThemeOption[]
+  activeScheme: ThemeScheme
+  onThemeChange: (value: ThemeSelectionId) => void
+  onThemeColorChange: (value: Partial<ThemeScheme>) => void
+  onSaveCustomTheme: (slotId: CustomThemeSlotId) => void
   latestResult: SessionResult | null
   historyCount: number
   speech: {
@@ -35,7 +43,10 @@ type SettingsBackdropProps = {
 export function SettingsBackdrop({
   theme,
   themes,
+  activeScheme,
   onThemeChange,
+  onThemeColorChange,
+  onSaveCustomTheme,
   latestResult,
   historyCount,
   speech,
@@ -83,15 +94,15 @@ export function SettingsBackdrop({
 
             <div className="grid gap-4 md:grid-cols-2">
               <label className="form-control gap-2">
-                <span className="label-text font-semibold">Theme</span>
+                <span className="label-text font-semibold">Preset</span>
                 <select
                   className="select select-bordered w-full"
                   value={theme}
-                  onChange={(event) => onThemeChange(event.target.value as ThemeName)}
+                  onChange={(event) => onThemeChange(event.target.value as ThemeSelectionId)}
                 >
                   {themes.map((entry) => (
-                    <option key={entry} value={entry}>
-                      {entry}
+                    <option key={entry.id} value={entry.id} disabled={entry.disabled}>
+                      {entry.label}
                     </option>
                   ))}
                 </select>
@@ -102,6 +113,97 @@ export function SettingsBackdrop({
                 <p className="detail-value">Shift + Backspace</p>
                 <p className="metric-copy">Repeat the current chunk during an active dictation run.</p>
               </div>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <label className="color-field">
+                <span className="label-text font-semibold">Background</span>
+                <div className="color-input-row">
+                  <input
+                    className="color-swatch"
+                    type="color"
+                    value={activeScheme.background}
+                    onChange={(event) => onThemeColorChange({ background: event.target.value })}
+                  />
+                  <span className="color-value">{activeScheme.background}</span>
+                </div>
+              </label>
+
+              <label className="color-field">
+                <span className="label-text font-semibold">Text surfaces</span>
+                <div className="color-input-row">
+                  <input
+                    className="color-swatch"
+                    type="color"
+                    value={activeScheme.surface}
+                    onChange={(event) => onThemeColorChange({ surface: event.target.value })}
+                  />
+                  <span className="color-value">{activeScheme.surface}</span>
+                </div>
+              </label>
+
+              <label className="color-field">
+                <span className="label-text font-semibold">Input text</span>
+                <div className="color-input-row">
+                  <input
+                    className="color-swatch"
+                    type="color"
+                    value={activeScheme.inputText}
+                    onChange={(event) => onThemeColorChange({ inputText: event.target.value })}
+                  />
+                  <span className="color-value">{activeScheme.inputText}</span>
+                </div>
+              </label>
+
+              <label className="color-field">
+                <span className="label-text font-semibold">UI text</span>
+                <div className="color-input-row">
+                  <input
+                    className="color-swatch"
+                    type="color"
+                    value={activeScheme.uiText}
+                    onChange={(event) => onThemeColorChange({ uiText: event.target.value })}
+                  />
+                  <span className="color-value">{activeScheme.uiText}</span>
+                </div>
+              </label>
+
+              <label className="color-field md:col-span-2">
+                <span className="label-text font-semibold">Accent</span>
+                <div className="color-input-row">
+                  <input
+                    className="color-swatch"
+                    type="color"
+                    value={activeScheme.accent}
+                    onChange={(event) => onThemeColorChange({ accent: event.target.value })}
+                  />
+                  <span className="color-value">{activeScheme.accent}</span>
+                </div>
+              </label>
+            </div>
+
+            <div className="save-slots">
+              <button
+                type="button"
+                className="utility-button"
+                onClick={() => onSaveCustomTheme('custom-1')}
+              >
+                Save to Custom 1
+              </button>
+              <button
+                type="button"
+                className="utility-button"
+                onClick={() => onSaveCustomTheme('custom-2')}
+              >
+                Save to Custom 2
+              </button>
+              <button
+                type="button"
+                className="utility-button"
+                onClick={() => onSaveCustomTheme('custom-3')}
+              >
+                Save to Custom 3
+              </button>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -202,7 +304,7 @@ export function SettingsBackdrop({
                     <span className="block font-semibold">
                       {mode === 'chunk-gated' ? 'Chunk gated' : 'Continuous playback'}
                     </span>
-                    <span className="block text-sm text-base-content/70">
+                    <span className="block text-sm panel-copy">
                       {mode === 'chunk-gated'
                         ? 'Wait for each chunk to be typed before the next chunk is spoken.'
                         : 'Speak chunks continuously for fast typists and evaluate at the end.'}

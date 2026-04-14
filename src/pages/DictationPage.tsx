@@ -23,7 +23,7 @@ const LOCAL_STORAGE_SOURCE_VISIBILITY_KEY = 'fluent-typing.show-source-text'
 export function DictationPage() {
   const [text, setText] = useLocalStorageState(LOCAL_STORAGE_KEY, DEFAULT_TEXT)
   const [typedText, setTypedText] = useLocalStorageState(LOCAL_STORAGE_TYPING_KEY, '')
-  const { theme, themes, setTheme } = useTheme()
+  const { theme, themes, activeScheme, setTheme, updateActiveTheme, saveCustomTheme } = useTheme()
   const { openSettings, settings } = useAppSettings()
   const [showSourceText, setShowSourceText] = useLocalStorageState(
     LOCAL_STORAGE_SOURCE_VISIBILITY_KEY,
@@ -173,7 +173,10 @@ export function DictationPage() {
       <SettingsBackdrop
         theme={theme}
         themes={themes}
+        activeScheme={activeScheme}
         onThemeChange={setTheme}
+        onThemeColorChange={updateActiveTheme}
+        onSaveCustomTheme={saveCustomTheme}
         latestResult={latestResult}
         historyCount={sessionResults.length}
         speech={{

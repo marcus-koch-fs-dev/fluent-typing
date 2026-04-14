@@ -5,9 +5,9 @@
 .app-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% 14%, rgb(127 169 255 / 0.18), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgb(87 133 110 / 0.14), transparent 26%),
-    linear-gradient(180deg, #181a1e 0%, #121417 52%, #0d0f12 100%);
+    radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--app-accent) 20%, transparent), transparent 28%),
+    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--app-ui-text) 10%, transparent), transparent 26%),
+    linear-gradient(180deg, color-mix(in srgb, var(--app-background) 92%, white 8%) 0%, var(--app-background) 52%, color-mix(in srgb, var(--app-background) 88%, black 12%) 100%);
 }
 
 .app-frame {
@@ -45,7 +45,7 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: rgb(241 245 249);
+  color: var(--app-input-text);
 }
 
 .settings-backdrop {
@@ -59,7 +59,7 @@
 
 .panel-copy,
 .metric-copy {
-  color: rgb(192 198 209 / 0.72);
+  color: var(--app-muted-text);
 }
 
 .page-stack {
@@ -95,7 +95,7 @@
   font-size: 1.15rem;
   font-weight: 500;
   letter-spacing: -0.03em;
-  color: rgb(240 244 248);
+  color: var(--app-input-text);
 }
 
 .focus-heading {
@@ -116,10 +116,10 @@
 .text-surface {
   width: 100%;
   resize: vertical;
-  border: 1px solid rgb(255 255 255 / 0.06);
+  border: 1px solid var(--app-border);
   border-radius: 0.95rem;
-  background: rgb(10 12 15 / 0.58);
-  color: rgb(231 235 241);
+  background: color-mix(in srgb, var(--app-surface) 78%, var(--app-background));
+  color: var(--app-input-text);
   padding: 1rem 1.1rem;
   outline: none;
   transition:
@@ -129,16 +129,16 @@
 }
 
 .text-surface::placeholder {
-  color: rgb(178 184 196 / 0.44);
+  color: color-mix(in srgb, var(--app-ui-text) 44%, transparent);
 }
 
 .text-surface:focus {
-  border-color: rgb(127 169 255 / 0.55);
-  box-shadow: 0 0 0 4px rgb(127 169 255 / 0.12);
+  border-color: color-mix(in srgb, var(--app-accent) 56%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 16%, transparent);
 }
 
 .text-surface-primary {
-  background: rgb(8 10 13 / 0.74);
+  background: color-mix(in srgb, var(--app-surface) 92%, black 8%);
 }
 
 .typing-textarea {
@@ -158,19 +158,19 @@
   justify-content: center;
   min-width: 2.1rem;
   padding: 0.15rem 0.45rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid var(--app-border);
   border-radius: 0.55rem;
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(233 237 242);
+  background: color-mix(in srgb, var(--app-surface) 18%, transparent);
+  color: var(--app-input-text);
   font: inherit;
   font-size: 0.88em;
 }
 
 .utility-button {
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid var(--app-border);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.03);
-  color: rgb(233 237 242);
+  background: color-mix(in srgb, var(--app-surface) 18%, transparent);
+  color: var(--app-input-text);
   padding: 0.56rem 0.92rem;
   font: inherit;
   font-size: 0.9rem;
@@ -181,12 +181,12 @@
 }
 
 .utility-button:hover {
-  background: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.16);
+  background: color-mix(in srgb, var(--app-surface) 34%, transparent);
+  border-color: var(--app-border-strong);
 }
 
 .utility-button:focus-visible {
-  outline: 2px solid rgb(127 169 255 / 0.5);
+  outline: 2px solid color-mix(in srgb, var(--app-accent) 50%, transparent);
   outline-offset: 2px;
 }
 
@@ -211,27 +211,27 @@
   align-items: center;
   gap: 0.35rem;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(255 255 255 / 0.05);
+  border: 1px solid var(--app-border);
+  background: color-mix(in srgb, var(--app-surface) 26%, transparent);
   padding: 0.35rem 0.72rem;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
-  color: rgb(214 220 229 / 0.82);
+  color: var(--app-ui-text);
 }
 
 .metric-tag-active,
 .status-pill {
-  border-color: rgb(127 169 255 / 0.24);
-  background: rgb(127 169 255 / 0.12);
-  color: rgb(220 231 255);
+  border-color: color-mix(in srgb, var(--app-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 16%, transparent);
+  color: var(--app-input-text);
 }
 
 .settings-note,
 .settings-choice,
 .settings-panel {
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid var(--app-border);
   border-radius: 1.2rem;
-  background: rgb(255 255 255 / 0.03);
+  background: color-mix(in srgb, var(--app-surface) 18%, transparent);
   padding: 1rem;
 }
 
@@ -240,7 +240,7 @@
   font-size: clamp(1.55rem, 2.2vw, 2.1rem);
   font-weight: 600;
   letter-spacing: -0.04em;
-  color: rgb(244 247 250);
+  color: var(--app-input-text);
 }
 
 .metric-copy {
@@ -252,6 +252,19 @@
 .settings-grid {
   display: grid;
   gap: 1rem;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.detail-card {
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--app-surface) 18%, transparent);
+  padding: 1rem;
 }
 
 .settings-grid {
@@ -275,7 +288,7 @@
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgb(170 178 192 / 0.58);
+  color: color-mix(in srgb, var(--app-ui-text) 62%, transparent);
 }
 
 .typing-meta {
@@ -297,32 +310,67 @@
   min-height: 2rem;
   border-radius: 999px;
   padding: 0.3rem 0.72rem;
-  background: rgb(255 255 255 / 0.03);
-  color: rgb(198 205 214 / 0.78);
+  background: color-mix(in srgb, var(--app-surface) 18%, transparent);
+  color: var(--app-muted-text);
   font-size: 0.82rem;
 }
 
 .meta-chip strong,
 .meta-shortcut strong {
-  color: rgb(239 243 247);
+  color: var(--app-input-text);
   font-weight: 500;
 }
 
 .meta-chip-flow {
-  background: rgb(127 169 255 / 0.08);
+  background: color-mix(in srgb, var(--app-accent) 12%, transparent);
 }
 
 .chunk-inline {
   margin: 0;
-  color: rgb(176 183 194 / 0.68);
+  color: var(--app-muted-text);
   font-size: 0.92rem;
   line-height: 1.55;
 }
 
 .inline-error {
   margin: 0;
-  color: rgb(253 186 186);
+  color: #f8b4b4;
   font-size: 0.9rem;
+}
+
+.color-field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.color-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--app-surface) 18%, transparent);
+  padding: 0.65rem 0.8rem;
+}
+
+.color-swatch {
+  width: 2.4rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.color-value {
+  color: var(--app-input-text);
+  font-family: "JetBrains Mono", "SFMono-Regular", monospace;
+  font-size: 0.9rem;
+}
+
+.save-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 @media (max-width: 768px) {
