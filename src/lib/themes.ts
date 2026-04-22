@@ -38,11 +38,11 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     id: 'dark',
     label: 'Dark',
     scheme: {
-      background: '#11151b',
-      surface: '#1b2230',
-      inputText: '#edf3fb',
-      uiText: '#c9d4e4',
-      accent: '#7fa9ff',
+      background: '#1a1716',
+      surface: '#242120',
+      inputText: '#c8a96a',
+      uiText: '#8a8378',
+      accent: '#c8a96a',
     },
   },
   {
@@ -80,7 +80,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
 ] as const
 
-export const DEFAULT_THEME_PRESET_ID: ThemePresetId = 'pale-night'
+export const DEFAULT_THEME_PRESET_ID: ThemePresetId = 'dark'
 
 export const DEFAULT_THEME_STATE: StoredThemeState = {
   selectedId: DEFAULT_THEME_PRESET_ID,
