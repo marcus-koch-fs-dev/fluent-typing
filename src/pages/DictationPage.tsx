@@ -85,58 +85,45 @@ export function DictationPage() {
       : 'Ready'
 
   return (
-    <div className="app-shell text-base-content transition-colors duration-300">
-      <main className="app-frame">
-        <div className="app-toolbar">
-          <div className="app-toolbar__identity">
-            <div>
-              <p className="panel-title">
-                Typing Trainer
-              </p>
-              <h1 className="app-title">
-                Fluent Typing
-              </h1>
-            </div>
+    <div className="app-shell transition-colors duration-300">
+      <header className="app-header">
+        <span className="app-header__title">fluent // blind write</span>
+        <div className="app-header__right">
+          <div className="app-header__stats">
+            <span>{latestResult?.metrics.accuracy ?? 0} acc --</span>
+            <span>{latestResult?.metrics.wpm ?? 0} wpm --</span>
+            <span>{flowLabel}</span>
           </div>
-
-          <div className="app-toolbar__actions">
-            <PlaybackControls onReset={session.resetSession} />
-            <button
-              type="button"
-              className="utility-button"
-              onClick={() => setShowSourceText(sourceTextVisible ? 'false' : 'true')}
+          <button
+            type="button"
+            className="utility-button utility-button-icon"
+            onClick={openSettings}
+            aria-label="Open settings"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="toolbar-icon"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              {sourceTextVisible ? 'Hide text' : 'Show text'}
-            </button>
-            <button
-              type="button"
-              className="utility-button utility-button-icon"
-              onClick={openSettings}
-              aria-label="Open settings"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="toolbar-icon"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="3.25" />
-                <path d="M12 2.75v2.1" />
-                <path d="M12 19.15v2.1" />
-                <path d="m4.93 4.93 1.49 1.49" />
-                <path d="m17.58 17.58 1.49 1.49" />
-                <path d="M2.75 12h2.1" />
-                <path d="M19.15 12h2.1" />
-                <path d="m4.93 19.07 1.49-1.49" />
-                <path d="m17.58 6.42 1.49-1.49" />
-              </svg>
-            </button>
-          </div>
+              <circle cx="12" cy="12" r="3.25" />
+              <path d="M12 2.75v2.1" />
+              <path d="M12 19.15v2.1" />
+              <path d="m4.93 4.93 1.49 1.49" />
+              <path d="m17.58 17.58 1.49 1.49" />
+              <path d="M2.75 12h2.1" />
+              <path d="M19.15 12h2.1" />
+              <path d="m4.93 19.07 1.49-1.49" />
+              <path d="m17.58 6.42 1.49-1.49" />
+            </svg>
+          </button>
         </div>
+      </header>
+      <main className="app-frame">
 
         <section className="page-stack">
           <TextAreas
