@@ -29,10 +29,10 @@ export function VoiceSettings({
 }: VoiceSettingsProps) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      <label className="form-control gap-2">
-        <span className="label-text mb-2 font-semibold">Language</span>
+      <label className="form-field">
+        <span className="form-label">Language</span>
         <select
-          className="select select-bordered w-full"
+          className="app-select"
           value={language}
           onChange={(event) => onLanguageChange(event.target.value)}
         >
@@ -45,10 +45,10 @@ export function VoiceSettings({
         </select>
       </label>
 
-      <label className="form-control gap-2">
-        <span className="label-text mb-2 font-semibold">Voice</span>
+      <label className="form-field">
+        <span className="form-label">Voice</span>
         <select
-          className="select select-bordered w-full"
+          className="app-select"
           value={voiceURI}
           onChange={(event) => onVoiceChange(event.target.value)}
         >
@@ -65,10 +65,10 @@ export function VoiceSettings({
         </select>
       </label>
 
-      <label className="form-control gap-2">
-        <span className="label-text mb-2 font-semibold">Rate: {rate.toFixed(2)}</span>
+      <label className="form-field">
+        <span className="form-label">Rate: {rate.toFixed(2)}</span>
         <input
-          className="range range-primary"
+          className="app-range"
           type="range"
           min="0.7"
           max="1.15"
@@ -78,10 +78,10 @@ export function VoiceSettings({
         />
       </label>
 
-      <label className="form-control gap-2">
-        <span className="label-text mb-2 font-semibold">Pitch: {pitch.toFixed(2)}</span>
+      <label className="form-field">
+        <span className="form-label">Pitch: {pitch.toFixed(2)}</span>
         <input
-          className="range range-secondary"
+          className="app-range"
           type="range"
           min="0.8"
           max="1.2"

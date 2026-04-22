@@ -59,7 +59,7 @@ export function SettingsBackdrop({
 
   return (
     <div
-      className="settings-backdrop fixed inset-0 z-40 flex items-center justify-center bg-base-content/55 px-4 py-8"
+      className="settings-backdrop fixed inset-0 z-40 flex items-center justify-center bg-black/50 px-4 py-8"
       role="presentation"
       onClick={closeSettings}
     >
@@ -73,7 +73,7 @@ export function SettingsBackdrop({
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
             <p className="panel-title">Settings</p>
-            <h2 id="settings-title" className="text-3xl font-semibold tracking-tight text-base-content">
+            <h2 id="settings-title" className="text-3xl font-semibold tracking-tight">
               Settings
             </h2>
             <p className="panel-copy mt-2 max-w-2xl">
@@ -93,10 +93,10 @@ export function SettingsBackdrop({
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="form-control gap-2">
-                <span className="label-text font-semibold">Preset</span>
+              <label className="form-field">
+                <span className="form-label">Preset</span>
                 <select
-                  className="select select-bordered w-full"
+                  className="app-select"
                   value={theme}
                   onChange={(event) => onThemeChange(event.target.value as ThemeSelectionId)}
                 >
@@ -207,10 +207,10 @@ export function SettingsBackdrop({
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="form-control gap-2">
-                <span className="label-text font-semibold">Source font</span>
+              <label className="form-field">
+                <span className="form-label">Source font</span>
                 <select
-                  className="select select-bordered w-full"
+                  className="app-select"
                   value={settings.sourceFontFamily}
                   onChange={(event) =>
                     updateSettings({
@@ -226,12 +226,12 @@ export function SettingsBackdrop({
                 </select>
               </label>
 
-              <label className="form-control gap-2">
-                <span className="label-text font-semibold">
+              <label className="form-field">
+                <span className="form-label">
                   Source size: {settings.sourceFontSize.toFixed(2)}rem
                 </span>
                 <input
-                  className="range range-secondary"
+                  className="app-range"
                   type="range"
                   min={FONT_SIZE_MIN}
                   max={FONT_SIZE_MAX}
@@ -243,10 +243,10 @@ export function SettingsBackdrop({
                 />
               </label>
 
-              <label className="form-control gap-2">
-                <span className="label-text font-semibold">Typing font</span>
+              <label className="form-field">
+                <span className="form-label">Typing font</span>
                 <select
-                  className="select select-bordered w-full"
+                  className="app-select"
                   value={settings.typingFontFamily}
                   onChange={(event) =>
                     updateSettings({
@@ -262,12 +262,12 @@ export function SettingsBackdrop({
                 </select>
               </label>
 
-              <label className="form-control gap-2">
-                <span className="label-text font-semibold">
+              <label className="form-field">
+                <span className="form-label">
                   Typing size: {settings.typingFontSize.toFixed(2)}rem
                 </span>
                 <input
-                  className="range range-primary"
+                  className="app-range"
                   type="range"
                   min={FONT_SIZE_MIN}
                   max={FONT_SIZE_MAX}
@@ -294,7 +294,7 @@ export function SettingsBackdrop({
                   className="settings-choice"
                 >
                   <input
-                    className="radio radio-primary mt-1"
+                    className="app-radio"
                     type="radio"
                     name="playback-mode"
                     checked={settings.playbackMode === mode}

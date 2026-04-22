@@ -1,21 +1,17 @@
 @import "tailwindcss";
 
-@plugin "daisyui" {
-  themes: all;
-}
-
 @layer base {
   :root {
-    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    --app-background: #262b3d;
-    --app-surface: #2f3550;
-    --app-input-text: #d6deeb;
-    --app-ui-text: #a6accd;
-    --app-accent: #82aaff;
+    --app-background: #1a1716;
+    --app-surface: #242120;
+    --app-input-text: #c8a96a;
+    --app-ui-text: #8a8378;
+    --app-accent: #c8a96a;
     --app-muted-text: color-mix(in srgb, var(--app-ui-text) 72%, transparent);
     --app-border: color-mix(in srgb, var(--app-ui-text) 12%, transparent);
     --app-border-strong: color-mix(in srgb, var(--app-ui-text) 18%, transparent);

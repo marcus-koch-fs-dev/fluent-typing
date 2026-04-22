@@ -15,7 +15,7 @@ export function SessionResultSummary({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="panel-title">Results</p>
-            <p className="text-sm text-base-content/75">No completed session yet</p>
+            <p className="text-sm opacity-75">No completed session yet</p>
           </div>
           <div className="metric-tag">{historyCount} saved</div>
         </div>

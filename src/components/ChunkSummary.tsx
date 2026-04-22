@@ -17,7 +17,7 @@ export function ChunkSummary({
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm leading-7 text-base-content/80">
+        <p className="text-sm leading-7">
           {currentChunk ?? 'Start the session to see the active chunk here.'}
         </p>
         <div className="metric-tag metric-tag-active">

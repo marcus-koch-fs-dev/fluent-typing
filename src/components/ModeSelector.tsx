@@ -7,12 +7,12 @@ type ModeSelectorProps = {
 
 export function ModeSelector({ modes, activeModeId }: ModeSelectorProps) {
   return (
-    <div className="join join-vertical w-full sm:join-horizontal sm:w-auto">
+    <div className="flex flex-col gap-1 sm:flex-row sm:w-auto">
       {modes.map((mode) => (
         <button
           key={mode.id}
           type="button"
-          className={`btn join-item ${mode.id === activeModeId ? 'btn-primary' : 'btn-ghost'}`}
+          className={`utility-button ${mode.id !== activeModeId ? 'opacity-30' : ''}`}
           disabled={!mode.available || mode.id !== activeModeId}
         >
           {mode.label}
