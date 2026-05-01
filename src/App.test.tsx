@@ -14,8 +14,7 @@ describe('App', () => {
     );
     expect(screen.getByRole('heading', { name: /fluent typing/i })).toBeInTheDocument();
     const navigation = screen.getByLabelText(/primary navigation/i);
-    expect(within(navigation).getByRole('link', { name: /^dictate$/i })).toBeInTheDocument();
-    expect(within(navigation).getByRole('link', { name: /^motorik$/i })).toBeInTheDocument();
+    expect(within(navigation).getByRole('button', { name: /^mode$/i })).toBeInTheDocument();
     expect(within(navigation).getByRole('button', { name: /^stats$/i })).toBeInTheDocument();
     expect(screen.queryByText(/showCurrentProgress/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/showTypingArea/i)).not.toBeInTheDocument();

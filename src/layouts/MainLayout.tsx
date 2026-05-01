@@ -1,5 +1,6 @@
 import Header from '@/components/header/Header';
-import { Overlay } from '@/components/overlay/Overlay';
+import { ModeOverlayContent } from '@/components/overlay/ModeOverlayContent';
+import { StatsOverlayContent } from '@/components/overlay/StatsOverlayContent';
 import { Sidebar } from '@/components/navigation/Sidebar';
 import React, { useState } from 'react';
 import './mainLayout.css';
@@ -10,15 +11,31 @@ interface MainLayoutProps {
 }
 
 function MainLayout({ children }: MainLayoutProps) {
+  const [showModeOverlay, setShowModeOverlay] = useState(false);
   const [showStatsOverlay, setShowStatsOverlay] = useState(false);
+
+  function handleModeClick() {
+    setShowModeOverlay((current) => {
+      const next = !current;
+      if (next) {
+        setShowStatsOverlay(false);
+      }
+      return next;
+    });
+  }
 
   function handleStatsClick() {
     setShowStatsOverlay((current) => {
-      return !current;
+      const next = !current;
+      if (next) {
+        setShowModeOverlay(false);
+      }
+      return next;
     });
   }
 
   function closeOverlays() {
+    setShowModeOverlay(false);
     setShowStatsOverlay(false);
   }
 
@@ -26,13 +43,19 @@ function MainLayout({ children }: MainLayoutProps) {
     <div className="main-layout">
       <div className="main-layout__frame">
         <Header />
-        <Sidebar showStatsOverlay={showStatsOverlay} onStatsClick={handleStatsClick} />
+        <Sidebar
+          showModeOverlay={showModeOverlay}
+          showStatsOverlay={showStatsOverlay}
+          onModeClick={handleModeClick}
+          onStatsClick={handleStatsClick}
+        />
         <main className="main-layout__main">{children}</main>
         <div className="main-layout__empty" aria-hidden="true" />
         <Footer />
       </div>
 
-      <Overlay showStatsOverlay={showStatsOverlay} onClose={closeOverlays} />
+      {showModeOverlay ? <ModeOverlayContent onClose={closeOverlays} /> : null}
+      {showStatsOverlay ? <StatsOverlayContent onClose={closeOverlays} /> : null}
     </div>
   );
 }
