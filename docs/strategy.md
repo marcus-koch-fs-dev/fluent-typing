@@ -1,12 +1,15 @@
 # Fluent Typing Strategy
 
 ## Product Goal
+
 - Primary: hear spoken text and type it correctly.
 - Secondary: show reference text and on-screen keyboard as optional assistance.
 - Training intent: build muscle memory by reducing visual dependency and reinforcing audio-to-motor mapping.
 
 ## Scope Now vs Later
+
 ### Now (MVP)
+
 - Paste text input.
 - Local persistence (browser storage).
 - Speech playback via browser API.
@@ -14,16 +17,19 @@
 - Core feedback loop: listen -> type -> evaluate -> repeat.
 
 ### Later
+
 - Database-backed text/session storage.
 - Sync and multi-device features.
 - Additional advanced training analytics.
 
 ## Architecture Principles (SOLID-Oriented)
+
 - Keep domain/core independent from React and browser-specific APIs.
 - Use contracts/interfaces for replaceable modules.
 - Prefer composition over large shared state objects.
 
 ### Core Modules
+
 - `SessionFlow`: lifecycle and mode transitions.
 - `SpeechEngine`: speak/pause/resume/stop and speech events.
 - `InputCapture`: keyboard event ingestion with timestamped keystrokes.
@@ -32,6 +38,7 @@
 - `TrainingMode`: mode-specific rules and thresholds.
 
 ## Replaceable Interfaces
+
 - `SpeechEngine`:
   - Initial adapter: Web Speech API.
   - Future adapter: remote TTS provider.
@@ -47,6 +54,7 @@
   - DB adapter later without core rewrite.
 
 ## State and Event Model
+
 - Session state machine:
   - `idle -> preparing -> speaking -> typing -> evaluating -> completed`
 - Event streams to define early:
@@ -55,12 +63,14 @@
   - Session: `mode_started`, `attempt_submitted`, `attempt_scored`, `session_completed`
 
 ## Performance-Critical Requirements
+
 - Capture keystrokes reliably at 120 WPM without dropped input.
 - Avoid heavy per-keystroke React re-renders.
 - Buffer input events and batch processing at short intervals (e.g. animation frame).
 - Keep scoring and normalization deterministic and testable.
 
 ## Modes (Current Direction)
+
 - `Dictation`:
   - Audio-first.
   - Text is spoken in chunks.
@@ -77,6 +87,7 @@
   - Architecture should allow a third mode without rewriting the dictation flow.
 
 ## Dictation Rules (Current)
+
 - Chunking:
   - Hard boundaries at `.`, `!`, `?`, `:`
   - Soft boundary at `,` only when a segment grows too long
@@ -96,6 +107,7 @@
   - Final evaluation still happens only after the full text has been dictated and typed
 
 ## Next Implementation Steps
+
 1. Add a minimal mode structure with `Dictation` as the first concrete mode.
 2. Implement dictation chunking as a separate function.
 3. Implement dictation session start rules:
@@ -106,6 +118,7 @@
 6. Add `Motorik` on top of the same mode structure after dictation flow is stable.
 
 ## Critical Path (Implementation Order)
+
 1. Define interfaces/contracts for all replaceable modules.
 2. Implement one vertical slice:
    - single mode (`Dictation`)
@@ -119,6 +132,7 @@
 6. Introduce DB adapter after core contracts are stable.
 
 ## UI Tooling Decision (Current)
+
 - Keep it simple for now:
   - no Storybook yet
   - no DaisyUI dependency for core phase

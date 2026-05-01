@@ -1,31 +1,31 @@
-import type { SpeechEngine, SpeechRequest, SpeechVoice } from './SpeechEngine'
+import type { SpeechEngine, SpeechRequest, SpeechVoice } from './SpeechEngine';
 
 function createNotSupportedEngine(): SpeechEngine {
   return {
     supported: false,
     listVoices() {
-      return []
+      return [];
     },
     onVoicesChanged() {
-      return () => {}
+      return () => {};
     },
     speak(request: SpeechRequest) {
-      request.onError?.('Speech synthesis is not supported in this browser.')
+      request.onError?.('Speech synthesis is not supported in this browser.');
     },
     pause() {},
     resume() {},
     stop() {},
     dispose() {},
-  }
+  };
 }
 
 export function createWebSpeechEngine(): SpeechEngine {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    return createNotSupportedEngine()
+    return createNotSupportedEngine();
   }
 
-  const synth = window.speechSynthesis
-  let currentUtterance: SpeechSynthesisUtterance | null = null
+  const synth = window.speechSynthesis;
+  let currentUtterance: SpeechSynthesisUtterance | null = null;
 
   function mapVoices(): SpeechVoice[] {
     return synth.getVoices().map((voice) => ({
@@ -33,93 +33,91 @@ export function createWebSpeechEngine(): SpeechEngine {
       lang: voice.lang,
       voiceURI: voice.voiceURI,
       default: voice.default,
-    }))
+    }));
   }
 
   function clamp(value: number, min: number, max: number) {
-    return Math.min(max, Math.max(min, value))
+    return Math.min(max, Math.max(min, value));
   }
 
   return {
     supported: true,
     listVoices() {
-      return mapVoices()
+      return mapVoices();
     },
     onVoicesChanged(listener: () => void) {
-      synth.addEventListener('voiceschanged', listener)
+      synth.addEventListener('voiceschanged', listener);
       return () => {
-        synth.removeEventListener('voiceschanged', listener)
-      }
+        synth.removeEventListener('voiceschanged', listener);
+      };
     },
     speak(request: SpeechRequest) {
-      const trimmedText = request.text.trim()
+      const trimmedText = request.text.trim();
       if (!trimmedText.length) {
-        request.onError?.('Please provide text before starting playback.')
-        return
+        request.onError?.('Please provide text before starting playback.');
+        return;
       }
 
-      synth.cancel()
-      const utterance = new SpeechSynthesisUtterance(trimmedText)
-      currentUtterance = utterance
-      const options = request.options
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(trimmedText);
+      currentUtterance = utterance;
+      const options = request.options;
 
       if (options?.lang) {
-        utterance.lang = options.lang
+        utterance.lang = options.lang;
       }
 
       if (typeof options?.rate === 'number') {
-        utterance.rate = clamp(options.rate, 0.5, 2)
+        utterance.rate = clamp(options.rate, 0.5, 2);
       }
 
       if (typeof options?.pitch === 'number') {
-        utterance.pitch = clamp(options.pitch, 0, 2)
+        utterance.pitch = clamp(options.pitch, 0, 2);
       }
 
       if (options?.voiceURI) {
-        const matchedVoice = synth
-          .getVoices()
-          .find((voice) => voice.voiceURI === options.voiceURI)
+        const matchedVoice = synth.getVoices().find((voice) => voice.voiceURI === options.voiceURI);
         if (matchedVoice) {
-          utterance.voice = matchedVoice
-          utterance.lang = matchedVoice.lang
+          utterance.voice = matchedVoice;
+          utterance.lang = matchedVoice.lang;
         }
       }
 
       utterance.onstart = () => {
-        request.onStart?.()
-      }
+        request.onStart?.();
+      };
 
       utterance.onend = () => {
-        currentUtterance = null
-        request.onEnd?.()
-      }
+        currentUtterance = null;
+        request.onEnd?.();
+      };
 
       utterance.onerror = (event) => {
-        currentUtterance = null
-        request.onError?.(`Speech playback failed: ${event.error}`)
-      }
+        currentUtterance = null;
+        request.onError?.(`Speech playback failed: ${event.error}`);
+      };
 
-      synth.speak(utterance)
+      synth.speak(utterance);
     },
     pause() {
       if (synth.speaking && !synth.paused) {
-        synth.pause()
+        synth.pause();
       }
     },
     resume() {
       if (synth.paused) {
-        synth.resume()
+        synth.resume();
       }
     },
     stop() {
-      synth.cancel()
-      currentUtterance = null
+      synth.cancel();
+      currentUtterance = null;
     },
     dispose() {
       if (currentUtterance) {
-        synth.cancel()
-        currentUtterance = null
+        synth.cancel();
+        currentUtterance = null;
       }
     },
-  }
+  };
 }

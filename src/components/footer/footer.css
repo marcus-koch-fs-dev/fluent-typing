@@ -1,0 +1,22 @@
+.footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--theme-text-passive);
+}
+
+.footer__label {
+  font-size: 0.88rem;
+}
+
+.footer__badge {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--theme-text-active);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-text-active);
+  font: inherit;
+}

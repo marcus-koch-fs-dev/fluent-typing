@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { calculateSessionMetrics, createSessionResult } from './evaluateSession'
+import { describe, expect, it } from 'vitest';
+import { calculateSessionMetrics, createSessionResult } from './evaluateSession';
 
 describe('evaluateSession', () => {
   it('calculates basic session metrics', () => {
@@ -42,7 +42,7 @@ describe('evaluateSession', () => {
           shiftKey: false,
         },
       ],
-    })
+    });
 
     expect(metrics).toEqual({
       accuracy: 90.9,
@@ -51,8 +51,8 @@ describe('evaluateSession', () => {
       errorCount: 1,
       inputEventCount: 2,
       keydownCount: 1,
-    })
-  })
+    });
+  });
 
   it('creates a persistable session result', () => {
     const result = createSessionResult({
@@ -62,7 +62,7 @@ describe('evaluateSession', () => {
       completedAt: 1100,
       capturedEvents: [],
       now: () => 2000,
-    })
+    });
 
     expect(result).toEqual({
       id: 'session-2000',
@@ -82,6 +82,6 @@ describe('evaluateSession', () => {
         keydownCount: 0,
       },
       capturedEvents: [],
-    })
-  })
-})
+    });
+  });
+});

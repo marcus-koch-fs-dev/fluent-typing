@@ -1,8 +1,13 @@
-import { DictationPage } from '@pages/DictationPage'
-import './App.css'
+import { DictatePage } from '@pages/DictatePage';
+import './App.css';
+import MainLayout from './layouts/MainLayout';
 
 function App() {
-  return <DictationPage />
+  return (
+    <MainLayout>
+      <DictatePage />
+    </MainLayout>
+  );
 }
 
-export default App
+export default App;

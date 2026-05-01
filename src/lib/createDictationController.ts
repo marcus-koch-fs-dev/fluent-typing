@@ -1,75 +1,75 @@
-import type { SpeechEngine, SpeechOptions, SpeechStatus } from './SpeechEngine'
+import type { SpeechEngine, SpeechOptions, SpeechStatus } from './SpeechEngine';
 
 type DictationControllerEvents = {
-  onStatusChange?: (status: SpeechStatus) => void
-  onError?: (message: string) => void
-}
+  onStatusChange?: (status: SpeechStatus) => void;
+  onError?: (message: string) => void;
+};
 
 export type DictationController = {
-  start: (text: string, options?: SpeechOptions) => void
-  pause: () => void
-  resume: () => void
-  stop: () => void
-  dispose: () => void
-}
+  start: (text: string, options?: SpeechOptions) => void;
+  pause: () => void;
+  resume: () => void;
+  stop: () => void;
+  dispose: () => void;
+};
 
 export function createDictationController(
   speech: SpeechEngine,
-  events: DictationControllerEvents = {},
+  events: DictationControllerEvents = {}
 ): DictationController {
-  let status: SpeechStatus = 'idle'
+  let status: SpeechStatus = 'idle';
 
   function setStatus(nextStatus: SpeechStatus) {
-    status = nextStatus
-    events.onStatusChange?.(nextStatus)
+    status = nextStatus;
+    events.onStatusChange?.(nextStatus);
   }
 
   return {
     start(text: string, options?: SpeechOptions) {
       if (!speech.supported) {
-        setStatus('error')
-        events.onError?.('Speech synthesis is not supported in this browser.')
-        return
+        setStatus('error');
+        events.onError?.('Speech synthesis is not supported in this browser.');
+        return;
       }
 
       speech.speak({
         text,
         options,
         onStart: () => {
-          setStatus('speaking')
+          setStatus('speaking');
         },
         onEnd: () => {
-          setStatus('completed')
+          setStatus('completed');
         },
         onError: (message) => {
-          setStatus('error')
-          events.onError?.(message)
+          setStatus('error');
+          events.onError?.(message);
         },
-      })
+      });
     },
     pause() {
       if (status !== 'speaking') {
-        return
+        return;
       }
 
-      speech.pause()
-      setStatus('paused')
+      speech.pause();
+      setStatus('paused');
     },
     resume() {
       if (status !== 'paused') {
-        return
+        return;
       }
 
-      speech.resume()
-      setStatus('speaking')
+      speech.resume();
+      setStatus('speaking');
     },
     stop() {
-      speech.stop()
-      setStatus('idle')
+      speech.stop();
+      setStatus('idle');
     },
     dispose() {
-      speech.dispose()
-      setStatus('idle')
+      speech.dispose();
+      setStatus('idle');
     },
-  }
+  };
 }

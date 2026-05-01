@@ -1,36 +1,24 @@
-@import "tailwindcss";
-
 @layer base {
   :root {
-    font-family: "Space Grotesk", "Segoe UI", sans-serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    --app-background: #1a1716;
-    --app-surface: #242120;
-    --app-input-text: #c8a96a;
-    --app-ui-text: #8a8378;
-    --app-accent: #c8a96a;
-    --app-muted-text: color-mix(in srgb, var(--app-ui-text) 72%, transparent);
-    --app-border: color-mix(in srgb, var(--app-ui-text) 12%, transparent);
-    --app-border-strong: color-mix(in srgb, var(--app-ui-text) 18%, transparent);
-    --app-surface-soft: color-mix(in srgb, var(--app-surface) 82%, var(--app-background));
-    --app-surface-strong: color-mix(in srgb, var(--app-surface) 92%, black 8%);
-    --app-accent-soft: color-mix(in srgb, var(--app-accent) 18%, transparent);
-    --app-overlay: color-mix(in srgb, var(--app-background) 62%, black 38%);
+    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --theme-background-primary: #1a1716;
+    --theme-background-secondary: #242120;
+    --theme-background-passive: #242120;
+    --theme-background-active: #242120;
+    --theme-text-normal: #c8a96a;
+    --theme-text-active: #8a8378;
+    --theme-text-passive: #7e653e;
   }
 
   html,
   body,
   #root {
-    min-height: 100%;
+    height: 100%;
+    margin: 0;
   }
 
   body {
-    margin: 0;
-    min-width: 320px;
-    background: var(--app-background);
-    color: var(--app-ui-text);
+    background: var(--theme-background-primary);
+    color: var(--theme-text-normal);
   }
 }

@@ -1,16 +1,13 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import {
-  createInputCaptureBuffer,
-  type CapturedInputEvent,
-} from '@lib/inputCapture'
+import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { createInputCaptureBuffer, type CapturedInputEvent } from '@lib/inputCapture';
 
 type UseInputCaptureOptions = {
-  value: string
-  onValueChange: (value: string) => void
-}
+  value: string;
+  onValueChange: (value: string) => void;
+};
 
 function getEventTimestamp() {
-  return performance.now()
+  return performance.now();
 }
 
 function createEmptyEvent(type: CapturedInputEvent['type'], value: string) {
@@ -28,29 +25,29 @@ function createEmptyEvent(type: CapturedInputEvent['type'], value: string) {
     ctrlKey: false,
     metaKey: false,
     shiftKey: false,
-  }
+  };
 }
 
 export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions) {
-  const [buffer] = useState(() => createInputCaptureBuffer(getEventTimestamp))
-  const [eventCount, setEventCount] = useState(0)
-  const [keydownCount, setKeydownCount] = useState(0)
-  const [lastTimestamp, setLastTimestamp] = useState<number | null>(null)
+  const [buffer] = useState(() => createInputCaptureBuffer(getEventTimestamp));
+  const [eventCount, setEventCount] = useState(0);
+  const [keydownCount, setKeydownCount] = useState(0);
+  const [lastTimestamp, setLastTimestamp] = useState<number | null>(null);
 
   function syncSummary() {
-    const summary = buffer.getSummary()
-    setEventCount(summary.eventCount)
-    setKeydownCount(summary.keydownCount)
-    setLastTimestamp(summary.lastTimestamp)
+    const summary = buffer.getSummary();
+    setEventCount(summary.eventCount);
+    setKeydownCount(summary.keydownCount);
+    setLastTimestamp(summary.lastTimestamp);
   }
 
   function captureEvent(event: Omit<CapturedInputEvent, 'timestamp'>) {
-    buffer.record(event)
-    syncSummary()
+    buffer.record(event);
+    syncSummary();
   }
 
   function handleChange(nextValue: string) {
-    onValueChange(nextValue)
+    onValueChange(nextValue);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -65,11 +62,11 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
       ctrlKey: event.ctrlKey,
       metaKey: event.metaKey,
       shiftKey: event.shiftKey,
-    })
+    });
   }
 
   function handleBeforeInput(event: FormEvent<HTMLTextAreaElement>) {
-    const nativeEvent = event.nativeEvent as InputEvent
+    const nativeEvent = event.nativeEvent as InputEvent;
 
     captureEvent({
       ...createEmptyEvent('beforeinput', event.currentTarget.value),
@@ -78,11 +75,11 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
       selectionStart: event.currentTarget.selectionStart,
       selectionEnd: event.currentTarget.selectionEnd,
       isComposing: nativeEvent.isComposing,
-    })
+    });
   }
 
   function handleInput(event: FormEvent<HTMLTextAreaElement>) {
-    const nativeEvent = event.nativeEvent as InputEvent
+    const nativeEvent = event.nativeEvent as InputEvent;
 
     captureEvent({
       ...createEmptyEvent('input', event.currentTarget.value),
@@ -91,7 +88,7 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
       selectionStart: event.currentTarget.selectionStart,
       selectionEnd: event.currentTarget.selectionEnd,
       isComposing: nativeEvent.isComposing,
-    })
+    });
   }
 
   function handleKeyUp(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -106,14 +103,14 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
       ctrlKey: event.ctrlKey,
       metaKey: event.metaKey,
       shiftKey: event.shiftKey,
-    })
+    });
   }
 
   function resetCapture() {
-    buffer.clear()
-    setEventCount(0)
-    setKeydownCount(0)
-    setLastTimestamp(null)
+    buffer.clear();
+    setEventCount(0);
+    setKeydownCount(0);
+    setLastTimestamp(null);
   }
 
   return {
@@ -128,5 +125,5 @@ export function useInputCapture({ value, onValueChange }: UseInputCaptureOptions
     handleInput,
     handleKeyUp,
     resetCapture,
-  }
+  };
 }

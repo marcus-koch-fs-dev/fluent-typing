@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest'
-import { createInputCaptureBuffer } from './inputCapture'
+import { describe, expect, it } from 'vitest';
+import { createInputCaptureBuffer } from './inputCapture';
 
 describe('createInputCaptureBuffer', () => {
   it('records input events in order with timestamps', () => {
-    let now = 100
-    const buffer = createInputCaptureBuffer(() => now++)
+    let now = 100;
+    const buffer = createInputCaptureBuffer(() => now++);
 
     buffer.record({
       type: 'keydown',
@@ -20,7 +20,7 @@ describe('createInputCaptureBuffer', () => {
       ctrlKey: false,
       metaKey: false,
       shiftKey: false,
-    })
+    });
     buffer.record({
       type: 'input',
       value: 'a',
@@ -35,22 +35,22 @@ describe('createInputCaptureBuffer', () => {
       ctrlKey: false,
       metaKey: false,
       shiftKey: false,
-    })
+    });
 
     expect(buffer.getEvents()).toEqual([
       expect.objectContaining({ type: 'keydown', key: 'a', timestamp: 100 }),
       expect.objectContaining({ type: 'input', value: 'a', timestamp: 101 }),
-    ])
+    ]);
     expect(buffer.getSummary()).toEqual({
       eventCount: 2,
       keydownCount: 1,
       inputCount: 1,
       lastTimestamp: 101,
-    })
-  })
+    });
+  });
 
   it('clears recorded events', () => {
-    const buffer = createInputCaptureBuffer(() => 1)
+    const buffer = createInputCaptureBuffer(() => 1);
 
     buffer.record({
       type: 'keyup',
@@ -66,16 +66,16 @@ describe('createInputCaptureBuffer', () => {
       ctrlKey: false,
       metaKey: false,
       shiftKey: false,
-    })
+    });
 
-    buffer.clear()
+    buffer.clear();
 
-    expect(buffer.getEvents()).toEqual([])
+    expect(buffer.getEvents()).toEqual([]);
     expect(buffer.getSummary()).toEqual({
       eventCount: 0,
       keydownCount: 0,
       inputCount: 0,
       lastTimestamp: null,
-    })
-  })
-})
+    });
+  });
+});

@@ -1,55 +1,55 @@
 function normalizeWhitespace(text: string) {
-  return text.replace(/\s+/g, ' ').trim()
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 function splitByWordLimit(segment: string, maxWords: number) {
-  const words = segment.split(' ')
-  const chunks: string[] = []
+  const words = segment.split(' ');
+  const chunks: string[] = [];
 
   for (let index = 0; index < words.length; index += maxWords) {
-    chunks.push(words.slice(index, index + maxWords).join(' '))
+    chunks.push(words.slice(index, index + maxWords).join(' '));
   }
 
-  return chunks
+  return chunks;
 }
 
 export function splitIntoChunks(text: string, maxWords = 6) {
-  const normalized = normalizeWhitespace(text)
+  const normalized = normalizeWhitespace(text);
   if (!normalized.length) {
-    return []
+    return [];
   }
 
-  const tokens = normalized.match(/[^.!?:,;]+[.!?:,;"]*|[^.!?:,;]+/g) ?? []
-  const chunks: string[] = []
-  let buffer = ''
-  let wordCount = 0
+  const tokens = normalized.match(/[^.!?:,;]+[.!?:,;"]*|[^.!?:,;]+/g) ?? [];
+  const chunks: string[] = [];
+  let buffer = '';
+  let wordCount = 0;
 
   for (const token of tokens) {
-    const part = token.trim()
+    const part = token.trim();
     if (!part) {
-      continue
+      continue;
     }
 
-    const nextBuffer = buffer ? `${buffer} ${part}` : part
-    const nextWordCount = nextBuffer.split(' ').length
-    const hardBoundary = /[.!?:]["']?$/.test(part)
-    const softBoundary = /[,;]["']?$/.test(part)
+    const nextBuffer = buffer ? `${buffer} ${part}` : part;
+    const nextWordCount = nextBuffer.split(' ').length;
+    const hardBoundary = /[.!?:]["']?$/.test(part);
+    const softBoundary = /[,;]["']?$/.test(part);
 
-    buffer = nextBuffer
-    wordCount = nextWordCount
+    buffer = nextBuffer;
+    wordCount = nextWordCount;
 
     if (hardBoundary || (softBoundary && wordCount >= maxWords) || wordCount >= maxWords) {
-      const splitChunks = splitByWordLimit(buffer, maxWords)
-      chunks.push(...splitChunks.map((entry) => entry.trim()).filter(Boolean))
-      buffer = ''
-      wordCount = 0
+      const splitChunks = splitByWordLimit(buffer, maxWords);
+      chunks.push(...splitChunks.map((entry) => entry.trim()).filter(Boolean));
+      buffer = '';
+      wordCount = 0;
     }
   }
 
   if (buffer) {
-    const splitChunks = splitByWordLimit(buffer, maxWords)
-    chunks.push(...splitChunks.map((entry) => entry.trim()).filter(Boolean))
+    const splitChunks = splitByWordLimit(buffer, maxWords);
+    chunks.push(...splitChunks.map((entry) => entry.trim()).filter(Boolean));
   }
 
-  return chunks
+  return chunks;
 }

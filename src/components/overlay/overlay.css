@@ -1,0 +1,78 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(0 0 0 / 0.45);
+  z-index: 40;
+}
+
+.overlay__panel {
+  width: min(42rem, calc(100vw - 3rem));
+  display: grid;
+  gap: 1rem;
+  border: 2px solid color-mix(in srgb, var(--theme-text-active) 72%, transparent);
+  background: var(--theme-background-secondary);
+  color: var(--theme-text-normal);
+  padding: 1rem;
+  box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 0.3);
+}
+
+.overlay__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.overlay__eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--theme-text-passive);
+  font-size: 0.78rem;
+}
+
+.overlay__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.overlay__content {
+  display: grid;
+  gap: 1rem;
+}
+
+.overlay__list,
+.overlay__stats-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.overlay__stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.overlay__card,
+.overlay__metric {
+  border: 1px solid color-mix(in srgb, var(--theme-text-active) 38%, transparent);
+  background: color-mix(in srgb, var(--theme-background-secondary) 72%, transparent);
+  color: var(--theme-text-normal);
+  padding: 0.85rem;
+}
+
+.overlay__card {
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+  font: inherit;
+}
+
+.overlay__card--active {
+  border-color: var(--theme-text-active);
+}
+
+.overlay__copy {
+  margin: 0;
+  color: var(--theme-text-passive);
+}

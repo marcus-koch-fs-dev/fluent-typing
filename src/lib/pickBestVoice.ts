@@ -1,17 +1,13 @@
-import type { SpeechVoice } from './SpeechEngine'
+import type { SpeechVoice } from './SpeechEngine';
 
-export function pickBestVoice(
-  voices: SpeechVoice[],
-  language: string,
-  currentVoiceURI: string,
-) {
+export function pickBestVoice(voices: SpeechVoice[], language: string, currentVoiceURI: string) {
   if (!voices.length) {
-    return null
+    return null;
   }
 
-  const currentVoice = voices.find((voice) => voice.voiceURI === currentVoiceURI)
+  const currentVoice = voices.find((voice) => voice.voiceURI === currentVoiceURI);
   if (currentVoice?.lang === language) {
-    return currentVoice
+    return currentVoice;
   }
 
   return (
@@ -19,5 +15,5 @@ export function pickBestVoice(
     voices.find((voice) => voice.lang.startsWith(language.split('-')[0])) ??
     voices.find((voice) => voice.default) ??
     voices[0]
-  )
+  );
 }

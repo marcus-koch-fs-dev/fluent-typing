@@ -1,13 +1,13 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from '@/App.tsx'
-import { AppProviders } from '@providers/AppProviders'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from '@/App.tsx';
+import { ThemeProvider } from '@/context/ThemeContext';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppProviders>
+    <ThemeProvider>
       <App />
-    </AppProviders>
-  </StrictMode>,
-)
+    </ThemeProvider>
+  </StrictMode>
+);

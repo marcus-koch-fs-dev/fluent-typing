@@ -1,14 +1,19 @@
-import { render, screen } from '@testing-library/react'
-import App from '@/App'
-import { AppProviders } from '@providers/AppProviders'
+import { render, screen, within } from '@testing-library/react';
+import App from '@/App';
+import { ThemeProvider } from '@/context/ThemeContext';
 
 describe('App', () => {
-  it('renders the fluent typing heading', () => {
+  it('renders the shell heading and visible navigation actions', () => {
     render(
-      <AppProviders>
+      <ThemeProvider>
         <App />
-      </AppProviders>,
-    )
-    expect(screen.getByRole('heading', { name: /fluent typing/i })).toBeInTheDocument()
-  })
-})
+      </ThemeProvider>
+    );
+    expect(screen.getByRole('heading', { name: /fluent typing/i })).toBeInTheDocument();
+    const navigation = screen.getByLabelText(/primary navigation/i);
+    expect(within(navigation).getByRole('button', { name: /^mode$/i })).toBeInTheDocument();
+    expect(within(navigation).getByRole('button', { name: /^stats$/i })).toBeInTheDocument();
+    expect(screen.queryByText(/showCurrentProgress/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/showTypingArea/i)).not.toBeInTheDocument();
+  });
+});

@@ -1,17 +1,17 @@
-export type TrainingModeId = 'dictation' | 'motorik'
+export type TrainingModeId = 'dictate' | 'motorik';
 
 export type TrainingMode = {
-  id: TrainingModeId
-  label: string
-  description: string
-  available: boolean
-}
+  id: TrainingModeId;
+  label: string;
+  description: string;
+  available: boolean;
+};
 
 export const trainingModes: TrainingMode[] = [
   {
-    id: 'dictation',
-    label: 'Dictation',
-    description: 'Chunked playback with final evaluation after the full session.',
+    id: 'dictate',
+    label: 'Dictate',
+    description: 'Primary typing workspace with the rebuilt training surface.',
     available: true,
   },
   {
@@ -20,4 +20,4 @@ export const trainingModes: TrainingMode[] = [
     description: 'Letters and short groups for finger-memory drills.',
     available: false,
   },
-]
+];
