@@ -12,6 +12,7 @@
 }
 
 .sidebar__button {
+  display: block;
   position: relative;
   min-width: 5.5rem;
   border: 1px solid color-mix(in srgb, var(--theme-text-active) 75%, transparent);
@@ -21,6 +22,7 @@
   color: var(--theme-text-normal);
   padding: 0.5rem 0.9rem 0.5rem 0.7rem;
   text-align: left;
+  text-decoration: none;
   transform: translateX(0);
   transition:
     background-color 280ms ease-out,

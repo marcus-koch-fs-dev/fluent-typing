@@ -1,13 +1,12 @@
 import './overlay.css';
 
 type OverlayProps = {
-  showModeOverlay: boolean;
   showStatsOverlay: boolean;
   onClose: () => void;
 };
 
-export function Overlay({ showModeOverlay, showStatsOverlay, onClose }: OverlayProps) {
-  if (!showModeOverlay && !showStatsOverlay) {
+export function Overlay({ showStatsOverlay, onClose }: OverlayProps) {
+  if (!showStatsOverlay) {
     return null;
   }
 
@@ -22,12 +21,8 @@ export function Overlay({ showModeOverlay, showStatsOverlay, onClose }: OverlayP
       >
         <div className="overlay__header">
           <div>
-            <p className="overlay__eyebrow">
-              {showModeOverlay ? 'Overlay - Mode' : 'Overlay - Stats'}
-            </p>
-            <h2 id="overlay-title" className="overlay__title">
-              {showModeOverlay ? 'Select a mode later' : 'Stats will live here later'}
-            </h2>
+            <p className="overlay__eyebrow">Overlay - Stats</p>
+            <h2 id="overlay-title" className="overlay__title">Stats will live here later</h2>
           </div>
           <button
             type="button"
@@ -38,40 +33,25 @@ export function Overlay({ showModeOverlay, showStatsOverlay, onClose }: OverlayP
           </button>
         </div>
 
-        {showModeOverlay ? (
-          <div className="overlay__content">
-            <div className="overlay__list">
-              <button type="button" className="overlay__card overlay__card--active">
-                <strong>Dictate</strong>
-                <span>Default main component and current UI reset surface.</span>
-              </button>
-              <button type="button" className="overlay__card" disabled>
-                <strong>Motorik</strong>
-                <span>Reserved for a later mode after the shell is stable.</span>
-              </button>
-            </div>
+        <div className="overlay__content">
+          <div className="overlay__stats-grid">
+            <article className="overlay__metric">
+              <span>Runs</span>
+              <strong>--</strong>
+            </article>
+            <article className="overlay__metric">
+              <span>Accuracy</span>
+              <strong>--</strong>
+            </article>
+            <article className="overlay__metric">
+              <span>WPM</span>
+              <strong>--</strong>
+            </article>
           </div>
-        ) : (
-          <div className="overlay__content">
-            <div className="overlay__stats-grid">
-              <article className="overlay__metric">
-                <span>Runs</span>
-                <strong>--</strong>
-              </article>
-              <article className="overlay__metric">
-                <span>Accuracy</span>
-                <strong>--</strong>
-              </article>
-              <article className="overlay__metric">
-                <span>WPM</span>
-                <strong>--</strong>
-              </article>
-            </div>
-            <p className="overlay__copy">
-              This overlay is a visual placeholder while the repaired UI settles into place.
-            </p>
-          </div>
-        )}
+          <p className="overlay__copy">
+            This overlay is a visual placeholder while the repaired UI settles into place.
+          </p>
+        </div>
       </section>
     </div>
   );

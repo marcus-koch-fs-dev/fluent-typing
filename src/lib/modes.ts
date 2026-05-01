@@ -18,6 +18,6 @@ export const trainingModes: TrainingMode[] = [
     id: 'motorik',
     label: 'Motorik',
     description: 'Letters and short groups for finger-memory drills.',
-    available: false,
+    available: true,
   },
 ];
