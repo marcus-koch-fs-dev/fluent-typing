@@ -1,5 +1,6 @@
 import './DictateSource.css';
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
+import IconToggleButton from '@/components/buttons/IconToggleButton';
 
 type DictateSourceProps = {
   isVisible: boolean;
@@ -10,31 +11,22 @@ const PLACEHOLDER_SENTENCE =
   'The clearest ideas arrive when your hands can keep up with your hearing.';
 
 function DictateSource({ isVisible, onToggleVisibility }: DictateSourceProps) {
-  const toggleLabel = isVisible ? 'Hide current text' : 'Show current text';
-
   return (
     <section className="dictate-source" aria-label="Dictate source">
-      <div className="dictate-source__meta">
-        <p className="dictate-source__caption">Current text</p>
-        <button
-          type="button"
-          className="dictate-source__toggle utility-button utility-button--compact"
-          onClick={onToggleVisibility}
-          aria-pressed={isVisible}
-          aria-label={toggleLabel}
-          title={toggleLabel}
+      <div className="dictate-source__row">
+        <div
+          className={`dictate-source__line ${isVisible ? '' : 'dictate-source__line--hidden'}`}
         >
-          {isVisible ? (
-            <IconEyeOff className="dictate-source__toggle-icon" aria-hidden="true" size={20} />
-          ) : (
-            <IconEye className="dictate-source__toggle-icon" aria-hidden="true" size={20} />
-          )}
-        </button>
-      </div>
-      <div
-        className={`dictate-source__line ${isVisible ? '' : 'dictate-source__line--hidden'}`}
-      >
-        <p className="dictate-source__text">{PLACEHOLDER_SENTENCE}</p>
+          <p className="dictate-source__text">{PLACEHOLDER_SENTENCE}</p>
+        </div>
+        <IconToggleButton
+          isActive={isVisible}
+          activeLabel="Hide current text"
+          inactiveLabel="Show current text"
+          activeIcon={IconEyeOff}
+          inactiveIcon={IconEye}
+          onToggle={onToggleVisibility}
+        />
       </div>
     </section>
   );

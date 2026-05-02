@@ -1,5 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import './DictateTypingArea.css';
+import { IconKeyboardHide, IconKeyboardShow } from '@tabler/icons-react';
+import IconToggleButton from '@/components/buttons/IconToggleButton';
 
 type DictateTypingAreaProps = {
   isVisible: boolean;
@@ -10,6 +12,7 @@ type DictateTypingAreaProps = {
  */
 function DictateTypingArea({ isVisible }: DictateTypingAreaProps) {
   const [typedText, setTypedText] = useState('');
+  const [blindTypingEnabled, setBlindTypingEnabled] = useState(false);
   const frameRef = useRef<HTMLDivElement | null>(null);
 
   /** Moves keyboard focus into the custom typing surface after a mouse click. */
@@ -38,22 +41,34 @@ function DictateTypingArea({ isVisible }: DictateTypingAreaProps) {
       className={`dictate-typing ${isVisible ? '' : 'is-hidden'}`}
       aria-label="Dictate typing area"
     >
-      <label className="dictate-typing__label">Typing area</label>
-      <div
-        ref={frameRef}
-        className="dictate-typing__frame"
-        role="textbox"
-        aria-label="Typing input surface"
-        aria-multiline="false"
-        tabIndex={0}
-        onClick={focusFrame}
-        onKeyDown={handleKeyDown}
-      >
-        <div className="dictate-typing__raw-text" aria-label="Typed text preview">
-          {typedText}
+      <div className="dictate-typing__container">
+        <div
+          ref={frameRef}
+          className="dictate-typing__text-frame"
+          role="textbox"
+          aria-label="Typing input surface"
+          aria-multiline="false"
+          tabIndex={0}
+          onClick={focusFrame}
+          onKeyDown={handleKeyDown}
+        >
+          <div
+            className={`dictate-typing__raw-text ${blindTypingEnabled ? 'dictate-typing__raw-text--hidden' : ''}`}
+            aria-label="Typed text preview"
+          >
+            {typedText}
+          </div>
         </div>
+        <p className="dictate-typing__repeat-hint">Repeat Shift+Backspace</p>
       </div>
-      <p className="dictate-typing__repeat-hint">Repeat Shift+Backspace</p>
+      <IconToggleButton
+        isActive={blindTypingEnabled}
+        activeLabel="Disable blind typing"
+        inactiveLabel="Enable blind typing"
+        activeIcon={IconKeyboardShow}
+        inactiveIcon={IconKeyboardHide}
+        onToggle={() => setBlindTypingEnabled((current) => !current)}
+      />
     </section>
   );
 }
