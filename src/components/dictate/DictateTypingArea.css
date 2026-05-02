@@ -1,0 +1,41 @@
+.dictate-typing {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dictate-typing__frame {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem 1rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--theme-background-secondary) 84%, transparent);
+}
+
+.dictate-typing__frame:focus {
+  border-color: color-mix(in srgb, var(--theme-text-normal) 72%, transparent);
+  outline: none;
+}
+
+.dictate-typing__label {
+  display: block;
+  margin-bottom: 0.18rem;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.dictate-typing__raw-text {
+  min-height: 3rem;
+  white-space: pre-wrap;
+  color: var(--theme-text-normal);
+}
+
+.dictate-typing__repeat-hint {
+  margin: 0.18rem 0 0;
+  text-align: right;
+  color: var(--theme-text-normal);
+  font-size: 0.66rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
