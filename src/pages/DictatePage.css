@@ -1,0 +1,33 @@
+.dictate-page {
+  border: 1px dashed white;
+  box-sizing: border-box;
+}
+
+.dictate-page__progress,
+.dictate-page__footer,
+.dictate-page__failures,
+.dictate-typing,
+.dictate-toggles {
+  box-sizing: border-box;
+}
+
+.dictate-page__failures {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dictate-page__failure-chip {
+  display: inline-flex;
+}
+
+.dictate-typing__frame {
+  border: 1px solid currentColor;
+}
+
+.dictate-typing__text {
+  white-space: pre-wrap;
+}
+
+.is-hidden {
+  display: none;
+}
