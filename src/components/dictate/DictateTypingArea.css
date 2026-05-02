@@ -20,6 +20,9 @@
   flex: 1 1 auto;
   box-sizing: border-box;
   width: 100%;
+  min-height: 10rem;
+  max-height: 18rem;
+  overflow: auto;
   padding: 0.9rem 1rem 0.8rem;
   border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent);
   border-radius: 0.4rem;

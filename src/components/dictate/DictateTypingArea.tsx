@@ -28,7 +28,7 @@ function DictateTypingArea({
   onToggleErrorHighlights,
 }: DictateTypingAreaProps) {
   const [typedText, setTypedText] = useState('');
-  const [blindTypingEnabled, setBlindTypingEnabled] = useState(false);
+  const [typedTextHidden, setTypedTextHidden] = useState(false);
   const frameRef = useRef<HTMLDivElement | null>(null);
 
   /** Moves keyboard focus into the custom typing surface after a mouse click. */
@@ -69,7 +69,7 @@ function DictateTypingArea({
           onKeyDown={handleKeyDown}
         >
           <div
-            className={`dictate-typing__raw-text ${blindTypingEnabled ? 'dictate-typing__raw-text--hidden' : ''}`}
+            className={`dictate-typing__raw-text ${typedTextHidden ? 'dictate-typing__raw-text--hidden' : ''}`}
             aria-label="Typed text preview"
           >
             {typedText}
@@ -79,25 +79,25 @@ function DictateTypingArea({
       </div>
       <div className="dictate-typing__toggles">
         <IconToggleButton
-          isActive={blindTypingEnabled}
-          activeLabel="Disable blind typing"
-          inactiveLabel="Enable blind typing"
+          isActive={!typedTextHidden}
+          activeLabel="Typed text visible"
+          inactiveLabel="Typed text hidden"
           activeIcon={IconKeyboardShow}
           inactiveIcon={IconKeyboardHide}
-          onToggle={() => setBlindTypingEnabled((current) => !current)}
+          onToggle={() => setTypedTextHidden((current) => !current)}
         />
         <IconToggleButton
           isActive={showProgressDetails}
-          activeLabel="Hide progress details"
-          inactiveLabel="Show progress details"
+          activeLabel="Progress details visible"
+          inactiveLabel="Progress details hidden"
           activeIcon={IconGauge}
           inactiveIcon={IconGauge}
           onToggle={onToggleProgressDetails}
         />
         <IconToggleButton
           isActive={showErrorHighlights}
-          activeLabel="Hide error highlights"
-          inactiveLabel="Show error highlights"
+          activeLabel="Error highlights visible"
+          inactiveLabel="Error highlights hidden"
           activeIcon={IconHighlight}
           inactiveIcon={IconHighlightOff}
           onToggle={onToggleErrorHighlights}
