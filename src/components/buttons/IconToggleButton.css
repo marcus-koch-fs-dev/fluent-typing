@@ -11,6 +11,18 @@
   flex-shrink: 0;
   color: var(--theme-text-normal);
   cursor: pointer;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.icon-toggle-button--active {
+  color: var(--theme-text-active);
+  background: color-mix(in srgb, var(--theme-text-active) 12%, transparent);
+}
+
+.icon-toggle-button--inactive {
+  color: color-mix(in srgb, var(--theme-text-normal) 55%, transparent);
 }
 
 .icon-toggle-button__icon {

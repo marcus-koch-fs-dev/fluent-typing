@@ -32,7 +32,7 @@ function IconToggleButton({
   return (
     <button
       type="button"
-      className="icon-toggle-button"
+      className={`icon-toggle-button ${isActive ? 'icon-toggle-button--active' : 'icon-toggle-button--inactive'}`}
       onClick={onToggle}
       aria-pressed={isActive}
       aria-label={label}

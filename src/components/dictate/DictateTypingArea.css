@@ -3,10 +3,17 @@
   box-sizing: border-box;
   display: flex;
   gap: 0.25rem;
+  align-items: flex-start;
 }
 
 .dictate-typing__container {
   flex-grow: 1;
+}
+
+.dictate-typing__toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .dictate-typing__text-frame {
