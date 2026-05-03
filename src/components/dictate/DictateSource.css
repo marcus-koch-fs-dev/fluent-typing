@@ -17,7 +17,7 @@
   align-items: center;
   min-height: 2rem;
   padding: 0 1rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-passive) 44%, transparent);
+  /* border: 1px solid color-mix(in srgb, var(--theme-text-passive) 44%, transparent); */
   border-radius: 0.4rem;
   background: var(--theme-background-passive);
 }

@@ -107,7 +107,7 @@ export const THEME_PRESETS = {
   retro: {
     label: 'Retro',
     background: {
-      active: '#542969ff',
+      active: '#3e214bff',
       passive: '#2a1434ff',
       primary: '#140a1dff',
       secondary: '#24112fff',

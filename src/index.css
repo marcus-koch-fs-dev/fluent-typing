@@ -8,6 +8,12 @@
     --theme-text-normal: #c8a96a;
     --theme-text-active: #8a8378;
     --theme-text-passive: #7e653e;
+    --theme-feedback-correct: #8a8378;
+    --theme-feedback-wrong: #d46a6a;
+    --theme-feedback-info: #7ec4e8;
+    --theme-ui-icon: #7e6d4c;
+    --theme-ui-border: #6d5b39;
+    --theme-ui-glow: #7ec4e8;
   }
 
   html,

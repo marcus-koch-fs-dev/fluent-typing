@@ -2,6 +2,8 @@ import type { KeyboardEvent, RefObject } from 'react';
 import './DictateTypingTextFrame.css';
 import { compareTypedText } from '@/lib/dictate/compareTypedText';
 
+const EMPTY_STATE_HINT = 'Click into the field and press Enter to start';
+
 type DictateTypingTextFrameProps = {
   frameRef: RefObject<HTMLDivElement | null>;
   typedText: string;
@@ -39,6 +41,9 @@ function DictateTypingTextFrame({
         className={`dictate-typing__raw-text ${typedTextHidden ? 'dictate-typing__raw-text--hidden' : ''}`}
         aria-label="Typed text preview"
       >
+        {typedText.length === 0 ? (
+          <span className="dictate-typing__placeholder">{EMPTY_STATE_HINT}</span>
+        ) : null}
         {characterComparisons.map((comparison, index) => {
           const useNeutralErrorStyle =
             !showErrorHighlights &&

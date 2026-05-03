@@ -1,0 +1,28 @@
+.icon-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--theme-ui-icon) 84%, var(--theme-feedback-wrong));
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.icon-action-button:hover,
+.icon-action-button:focus-visible {
+  color: var(--theme-feedback-wrong);
+  background: color-mix(in srgb, var(--theme-feedback-wrong) 10%, transparent);
+  outline: none;
+}
+
+.icon-action-button__icon {
+  display: block;
+}

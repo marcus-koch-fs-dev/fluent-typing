@@ -2,8 +2,8 @@
   flex: 1 1 auto;
   box-sizing: border-box;
   width: 100%;
-  min-height: 10rem;
-  max-height: 18rem;
+  min-height: 18rem;
+  max-height: 23rem;
   overflow: auto;
   padding: 0.9rem 1rem 0.8rem;
   /* border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent); */
@@ -17,9 +17,13 @@
 }
 
 .dictate-typing__raw-text {
-  min-height: 3rem;
+  min-height: rem;
   white-space: pre-wrap;
   color: var(--theme-text-active);
+}
+
+.dictate-typing__placeholder {
+  color: var(--theme-text-passive);
 }
 
 .dictate-typing__glyph {
@@ -31,15 +35,15 @@
 }
 
 .dictate-typing__glyph--correct {
-  color: var(--theme-text-active);
+  color: var(--theme-feedback-correct);
 }
 
 .dictate-typing__glyph--wrong {
-  color: #d95c5c;
+  color: var(--theme-feedback-wrong);
 }
 
 .dictate-typing__glyph--case-mismatch {
-  color: color-mix(in srgb, #7fd6ff 84%, var(--theme-text-active));
+  color: var(--theme-feedback-info);
 }
 
 .dictate-typing__glyph--wrong-hidden {
@@ -58,7 +62,7 @@
   height: 1.1em;
   margin-left: 0.04em;
   border-radius: 999px;
-  background: var(--theme-text-active);
+  background: var(--theme-feedback-info);
 }
 
 .dictate-typing__raw-text--hidden {

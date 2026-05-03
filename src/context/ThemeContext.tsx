@@ -37,11 +37,35 @@ function cloneTheme(theme: ThemeScheme): ThemeScheme {
     label: theme.label,
     background: { ...theme.background },
     text: { ...theme.text },
+    feedback: { ...theme.feedback },
+    ui: { ...theme.ui },
   };
 }
 
 function getDefaultTheme(themeId: ThemeId) {
   return isCustomThemeId(themeId) ? THEME_PRESETS.dark : THEME_PRESETS[themeId as DefaultThemeId];
+}
+
+function mergeThemeScheme(baseTheme: ThemeScheme, partialTheme: Partial<ThemeScheme>): ThemeScheme {
+  return {
+    label: partialTheme.label ?? baseTheme.label,
+    background: {
+      ...baseTheme.background,
+      ...partialTheme.background,
+    },
+    text: {
+      ...baseTheme.text,
+      ...partialTheme.text,
+    },
+    feedback: {
+      ...baseTheme.feedback,
+      ...partialTheme.feedback,
+    },
+    ui: {
+      ...baseTheme.ui,
+      ...partialTheme.ui,
+    },
+  };
 }
 
 function applyThemeScheme(theme: ThemeScheme) {
@@ -63,7 +87,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   const theme = useMemo(() => {
     if (isCustomThemeId(themeId) && customThemes[themeId]) {
-      return customThemes[themeId];
+      return mergeThemeScheme(getDefaultTheme(themeId), customThemes[themeId] as Partial<ThemeScheme>);
     }
 
     return getDefaultTheme(themeId);
@@ -117,7 +141,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       } satisfies ThemeScheme);
 
     const nextCustomTheme = {
-      ...currentCustomTheme,
+      ...mergeThemeScheme(getDefaultTheme(activeCustomThemeId), currentCustomTheme),
       [group]: {
         ...currentCustomTheme[group],
         [key]: value,

@@ -6,7 +6,9 @@ import {
   IconHighlightOff,
   IconKeyboardHide,
   IconKeyboardShow,
+  IconRotateClockwise2,
 } from '@tabler/icons-react';
+import IconActionButton from '@/components/buttons/IconActionButton';
 import IconToggleButton from '@/components/buttons/IconToggleButton';
 import DictateTypingTextFrame from './DictateTypingTextFrame';
 
@@ -55,6 +57,10 @@ function DictateTypingArea({
     setTypedText((current) => `${current}${event.key}`);
   }
 
+  function handleRestartClick() {
+    setTypedText('');
+  }
+
   return (
     <section
       className={`dictate-typing ${isVisible ? '' : 'is-hidden'}`}
@@ -72,31 +78,39 @@ function DictateTypingArea({
         />
         <p className="dictate-typing__repeat-hint">Repeat Shift+Backspace</p>
       </div>
-      <div className="dictate-typing__toggles">
-        <IconToggleButton
-          isActive={!typedTextHidden}
-          activeLabel="Typed text visible"
-          inactiveLabel="Typed text hidden"
-          activeIcon={IconKeyboardShow}
-          inactiveIcon={IconKeyboardHide}
-          onToggle={() => setTypedTextHidden((current) => !current)}
+      <div className="dictate-typing__controls" aria-label="Typing controls">
+        <IconActionButton
+          label="Restart session"
+          icon={IconRotateClockwise2}
+          onClick={handleRestartClick}
         />
-        <IconToggleButton
-          isActive={showProgressDetails}
-          activeLabel="Progress details visible"
-          inactiveLabel="Progress details hidden"
-          activeIcon={IconGauge}
-          inactiveIcon={IconGauge}
-          onToggle={onToggleProgressDetails}
-        />
-        <IconToggleButton
-          isActive={showErrorHighlights}
-          activeLabel="Error highlights visible"
-          inactiveLabel="Error highlights hidden"
-          activeIcon={IconHighlight}
-          inactiveIcon={IconHighlightOff}
-          onToggle={onToggleErrorHighlights}
-        />
+        <div className="dictate-typing__controls-divider" aria-hidden="true" />
+        <div className="dictate-typing__toggles">
+          <IconToggleButton
+            isActive={!typedTextHidden}
+            activeLabel="Typed text visible"
+            inactiveLabel="Typed text hidden"
+            activeIcon={IconKeyboardShow}
+            inactiveIcon={IconKeyboardHide}
+            onToggle={() => setTypedTextHidden((current) => !current)}
+          />
+          <IconToggleButton
+            isActive={showProgressDetails}
+            activeLabel="Progress details visible"
+            inactiveLabel="Progress details hidden"
+            activeIcon={IconGauge}
+            inactiveIcon={IconGauge}
+            onToggle={onToggleProgressDetails}
+          />
+          <IconToggleButton
+            isActive={showErrorHighlights}
+            activeLabel="Error highlights visible"
+            inactiveLabel="Error highlights hidden"
+            activeIcon={IconHighlight}
+            inactiveIcon={IconHighlightOff}
+            onToggle={onToggleErrorHighlights}
+          />
+        </div>
       </div>
     </section>
   );
