@@ -1,0 +1,18 @@
+{
+  "space-grotesk": {
+    "label": "Space Grotesk",
+    "cssValue": "'Space Grotesk', 'Segoe UI', sans-serif"
+  },
+  "ibm-plex-sans": {
+    "label": "IBM Plex Sans",
+    "cssValue": "'IBM Plex Sans', 'Segoe UI', sans-serif"
+  },
+  "georgia": {
+    "label": "Georgia",
+    "cssValue": "Georgia, 'Times New Roman', serif"
+  },
+  "courier-prime": {
+    "label": "Courier Prime",
+    "cssValue": "'Courier Prime', 'Courier New', monospace"
+  }
+}
