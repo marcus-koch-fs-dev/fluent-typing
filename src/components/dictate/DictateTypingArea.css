@@ -16,35 +16,6 @@
   gap: 0.35rem;
 }
 
-.dictate-typing__text-frame {
-  flex: 1 1 auto;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 10rem;
-  max-height: 18rem;
-  overflow: auto;
-  padding: 0.9rem 1rem 0.8rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent);
-  border-radius: 0.4rem;
-  background: var(--theme-background-active);
-}
-
-.dictate-typing__text-frame:focus {
-  border-color: color-mix(in srgb, var(--theme-text-normal) 72%, transparent);
-  outline: none;
-}
-
-.dictate-typing__raw-text {
-  min-height: 3rem;
-  white-space: pre-wrap;
-  color: var(--theme-text-active);
-}
-
-.dictate-typing__raw-text--hidden {
-  visibility: hidden;
-  pointer-events: none;
-}
-
 .dictate-typing__repeat-hint {
   margin: 0.18rem 0 0;
   text-align: right;

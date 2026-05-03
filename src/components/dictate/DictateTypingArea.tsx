@@ -8,6 +8,7 @@ import {
   IconKeyboardShow,
 } from '@tabler/icons-react';
 import IconToggleButton from '@/components/buttons/IconToggleButton';
+import DictateTypingTextFrame from './DictateTypingTextFrame';
 
 type DictateTypingAreaProps = {
   isVisible: boolean;
@@ -16,6 +17,8 @@ type DictateTypingAreaProps = {
   onToggleProgressDetails: () => void;
   onToggleErrorHighlights: () => void;
 };
+
+const REFERENCE_TEXT = `The clearest ideas arrive when your hands can keep up with your hearing.`;
 
 /**
  * Minimal typing surface for raw keyboard input before dictation rules are applied.
@@ -58,23 +61,15 @@ function DictateTypingArea({
       aria-label="Dictate typing area"
     >
       <div className="dictate-typing__container">
-        <div
-          ref={frameRef}
-          className="dictate-typing__text-frame"
-          role="textbox"
-          aria-label="Typing input surface"
-          aria-multiline="false"
-          tabIndex={0}
-          onClick={focusFrame}
+        <DictateTypingTextFrame
+          frameRef={frameRef}
+          typedText={typedText}
+          typedTextHidden={typedTextHidden}
+          showErrorHighlights={showErrorHighlights}
+          referenceText={REFERENCE_TEXT}
+          onFocusFrame={focusFrame}
           onKeyDown={handleKeyDown}
-        >
-          <div
-            className={`dictate-typing__raw-text ${typedTextHidden ? 'dictate-typing__raw-text--hidden' : ''}`}
-            aria-label="Typed text preview"
-          >
-            {typedText}
-          </div>
-        </div>
+        />
         <p className="dictate-typing__repeat-hint">Repeat Shift+Backspace</p>
       </div>
       <div className="dictate-typing__toggles">

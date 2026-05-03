@@ -1,0 +1,52 @@
+.dictate-typing__text-frame {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 10rem;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.9rem 1rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent);
+  border-radius: 0.4rem;
+  background: var(--theme-background-active);
+}
+
+.dictate-typing__text-frame:focus {
+  border-color: color-mix(in srgb, var(--theme-text-normal) 72%, transparent);
+  outline: none;
+}
+
+.dictate-typing__raw-text {
+  min-height: 3rem;
+  white-space: pre-wrap;
+  color: var(--theme-text-active);
+}
+
+.dictate-typing__glyph {
+  color: var(--theme-text-active);
+}
+
+.dictate-typing__glyph--pending {
+  color: var(--theme-text-passive);
+}
+
+.dictate-typing__glyph--correct {
+  color: var(--theme-text-active);
+}
+
+.dictate-typing__glyph--wrong {
+  color: #d95c5c;
+}
+
+.dictate-typing__glyph--case-mismatch {
+  color: color-mix(in srgb, #7fd6ff 84%, var(--theme-text-active));
+}
+
+.dictate-typing__glyph--wrong-hidden {
+  color: var(--theme-text-active);
+}
+
+.dictate-typing__raw-text--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
