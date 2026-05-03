@@ -19,7 +19,7 @@
 .dictate-typing__repeat-hint {
   margin: 0.18rem 0 0;
   text-align: right;
-  color: var(--theme-text-normal);
+  color: color-mix(in srgb, var(--theme-text-passive) 74%, var(--theme-text-normal));
   font-size: 0.66rem;
   line-height: 1.2;
   letter-spacing: 0.01em;

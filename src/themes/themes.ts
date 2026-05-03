@@ -4,6 +4,8 @@ export const THEME_STORAGE_KEY = 'fluent-typing.theme';
 export const THEME_COLOR_GROUPS = {
   background: ['primary', 'secondary', 'active', 'passive'],
   text: ['normal', 'active', 'passive'],
+  feedback: ['correct', 'wrong', 'info'],
+  ui: ['icon', 'border', 'glow'],
 } as const;
 
 export type DefaultThemeId = (typeof DEFAULT_THEME_IDS)[number];
@@ -25,10 +27,24 @@ export interface ThemeText {
   passive: string;
 }
 
+export interface ThemeFeedback {
+  correct: string;
+  wrong: string;
+  info: string;
+}
+
+export interface ThemeUi {
+  icon: string;
+  border: string;
+  glow: string;
+}
+
 export interface ThemeScheme {
   label: string;
   background: ThemeBackground;
   text: ThemeText;
+  feedback: ThemeFeedback;
+  ui: ThemeUi;
 }
 
 export type DefaultThemes = Record<DefaultThemeId, ThemeScheme>;
@@ -43,57 +59,97 @@ export const THEME_PRESETS = {
   dark: {
     label: 'Dark',
     background: {
-      active: '#494746ff',
-      passive: '#3f3b38ff',
-      primary: '#080706',
-      secondary: '#4e4a47ff',
+      active: '#30343aff',
+      passive: '#292d35ff',
+      primary: '#1c1e25ff',
+      secondary: '#20252eff',
     },
     text: {
-      active: '#fad921ff',
-      passive: '#cfa328ff',
-      normal: '#dfbf32ff',
+      active: '#e4c874ff',
+      passive: '#a8905cff',
+      normal: '#ceb061ff',
+    },
+    feedback: {
+      correct: '#d6bb67ff',
+      wrong: '#cf7878ff',
+      info: '#8fcfe4ff',
+    },
+    ui: {
+      icon: '#9a8454ff',
+      border: '#4a4f5aff',
+      glow: '#3c587eff',
     },
   },
   light: {
     label: 'Light',
     background: {
-      active: '#f8fbff',
-      passive: '#edf3fb',
-      primary: '#f3f7fd',
-      secondary: '#fbfdff',
+      active: '#f2f4f6ff',
+      passive: '#dedfddff',
+      primary: '#fbfcfdff',
+      secondary: '#ffffffff',
     },
     text: {
-      active: '#3f74d8',
-      passive: '#6f8fbe',
-      normal: '#2957ab',
+      active: '#222325ff',
+      passive: '#85817cff',
+      normal: '#4e4a46ff',
+    },
+    feedback: {
+      correct: '#3f403fff',
+      wrong: '#bb6e78ff',
+      info: '#9a9fa8ff',
+    },
+    ui: {
+      icon: '#77726cff',
+      border: '#c6c3beff',
+      glow: '#a7a6a6ff',
     },
   },
   retro: {
     label: 'Retro',
     background: {
-      active: '#ff6fcf',
-      passive: '#5b204f',
-      primary: '#1d0f24',
-      secondary: '#2c1638',
+      active: '#542969ff',
+      passive: '#2a1434ff',
+      primary: '#140a1dff',
+      secondary: '#24112fff',
     },
     text: {
-      active: '#ffd36f',
-      passive: '#ff92d0',
-      normal: '#ff4fb3',
+      active: '#ffe36dff',
+      passive: '#cf8bc7ff',
+      normal: '#ff7bc8ff',
+    },
+    feedback: {
+      correct: '#ffe36dff',
+      wrong: '#ff7f96ff',
+      info: '#73dcffff',
+    },
+    ui: {
+      icon: '#5fb8d8ff',
+      border: '#79438cff',
+      glow: '#73dcffff',
     },
   },
   'pale-night': {
     label: 'Pale Night',
     background: {
-      active: '#474b78',
-      passive: '#303556',
-      primary: '#1b1e33',
-      secondary: '#252947',
+      active: '#434a6eff',
+      passive: '#2b3150ff',
+      primary: '#181c2fff',
+      secondary: '#232844ff',
     },
     text: {
-      active: '#c9d7ff',
-      passive: '#b39ddb',
-      normal: '#a6b6ff',
+      active: '#d3ddffff',
+      passive: '#a5abd0ff',
+      normal: '#b8c5f0ff',
+    },
+    feedback: {
+      correct: '#cdd8fbff',
+      wrong: '#d88a99ff',
+      info: '#96dfffff',
+    },
+    ui: {
+      icon: '#8d9ac8ff',
+      border: '#58628fff',
+      glow: '#6293a8ff',
     },
   },
 } satisfies DefaultThemes;

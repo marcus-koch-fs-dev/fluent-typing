@@ -15,11 +15,11 @@
   display: block;
   position: relative;
   min-width: 5.5rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-active) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-ui-border) 82%, transparent);
   border-left: 0;
   border-radius: 0 0.55rem 0.55rem 0;
   background: var(--theme-background-secondary);
-  color: var(--theme-text-normal);
+  color: var(--theme-text-passive);
   padding: 0.5rem 0.9rem 0.5rem 0.7rem;
   text-align: left;
   text-decoration: none;
@@ -51,17 +51,17 @@
 .sidebar__button:hover,
 .sidebar__button:focus-visible,
 .sidebar__button.is-active {
-  background: color-mix(in srgb, var(--theme-text-active) 24%, var(--theme-background-secondary));
+  background: color-mix(in srgb, var(--theme-ui-icon) 18%, var(--theme-background-secondary));
   color: var(--theme-text-active);
-  border-color: color-mix(in srgb, var(--theme-text-active) 88%, transparent);
+  border-color: color-mix(in srgb, var(--theme-ui-icon) 88%, transparent);
   transform: translateX(0.7rem);
 }
 
 .sidebar__button:hover::before,
 .sidebar__button:focus-visible::before,
 .sidebar__button.is-active::before {
-  background: color-mix(in srgb, var(--theme-text-active) 24%, var(--theme-background-secondary));
-  border-top-color: color-mix(in srgb, var(--theme-text-active) 88%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--theme-text-active) 88%, transparent);
-  border-left-color: color-mix(in srgb, var(--theme-text-active) 88%, transparent);
+  background: color-mix(in srgb, var(--theme-ui-icon) 18%, var(--theme-background-secondary));
+  border-top-color: color-mix(in srgb, var(--theme-ui-icon) 88%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--theme-ui-icon) 88%, transparent);
+  border-left-color: color-mix(in srgb, var(--theme-ui-icon) 88%, transparent);
 }

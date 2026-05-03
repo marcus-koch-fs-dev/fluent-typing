@@ -36,14 +36,14 @@
 .header__gear {
   min-width: 2rem;
   min-height: 2rem;
-  border: 2px solid color-mix(in srgb, var(--theme-text-active) 72%, transparent);
+  border: 2px solid color-mix(in srgb, var(--theme-ui-border) 72%, transparent);
   background: color-mix(in srgb, var(--theme-background-secondary) 75%, transparent);
-  color: var(--theme-text-normal);
+  color: var(--theme-ui-icon);
   font: inherit;
 }
 
 .header__gear:hover {
-  border-color: var(--theme-text-active);
+  border-color: color-mix(in srgb, var(--theme-ui-icon) 72%, var(--theme-ui-border));
 }
 
 .header__theme-panel {
@@ -82,7 +82,7 @@
 }
 
 .header__theme-panel-close {
-  border: 1px solid color-mix(in srgb, var(--theme-text-active) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-ui-border) 56%, transparent);
   background: transparent;
   color: var(--theme-text-normal);
   padding: 0.25rem 0.45rem;
@@ -97,7 +97,7 @@
 
 .header__theme-option,
 .header__theme-save-button {
-  border: 1px solid color-mix(in srgb, var(--theme-text-active) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-ui-border) 56%, transparent);
   background: color-mix(in srgb, var(--theme-background-secondary) 72%, transparent);
   color: var(--theme-text-normal);
   padding: 0.45rem 0.7rem;
@@ -105,13 +105,13 @@
 }
 
 .header__theme-option.is-active {
-  border-color: var(--theme-text-active);
-  background: color-mix(in srgb, var(--theme-text-active) 14%, var(--theme-background-secondary));
+  border-color: var(--theme-ui-icon);
+  background: color-mix(in srgb, var(--theme-ui-icon) 14%, var(--theme-background-secondary));
 }
 
 .header__theme-save-button.is-active {
-  border-color: var(--theme-text-active);
-  background: color-mix(in srgb, var(--theme-text-active) 14%, var(--theme-background-secondary));
+  border-color: var(--theme-ui-icon);
+  background: color-mix(in srgb, var(--theme-ui-icon) 14%, var(--theme-background-secondary));
 }
 
 .header__theme-option:disabled {
@@ -153,7 +153,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-active) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--theme-ui-border) 56%, transparent);
   background: color-mix(in srgb, var(--theme-background-secondary) 72%, transparent);
   padding: 0.45rem 0.55rem;
 }

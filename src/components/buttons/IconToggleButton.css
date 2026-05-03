@@ -9,7 +9,7 @@
   background: transparent;
   padding: 0;
   flex-shrink: 0;
-  color: var(--theme-text-normal);
+  color: var(--theme-ui-icon);
   cursor: pointer;
   transition:
     color 140ms ease,
@@ -17,12 +17,12 @@
 }
 
 .icon-toggle-button--active {
-  color: var(--theme-text-active);
-  background: color-mix(in srgb, var(--theme-text-active) 12%, transparent);
+  color: var(--theme-ui-icon);
+  background: color-mix(in srgb, var(--theme-ui-icon) 8%, transparent);
 }
 
 .icon-toggle-button--inactive {
-  color: color-mix(in srgb, var(--theme-text-normal) 55%, transparent);
+  color: color-mix(in srgb, var(--theme-ui-icon) 48%, transparent);
 }
 
 .icon-toggle-button__icon {

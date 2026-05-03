@@ -1,33 +1,43 @@
 .main-layout {
-  /* background: */
-  /* radial-gradient(
+  background:
+    radial-gradient(
       circle at top right,
-      color-mix(in srgb, var(--theme-text-active) 16%, transparent),
-      transparent 24%
-    ), */
-  /* var(
-    --theme-background-primary
-  ); */
+      color-mix(in srgb, var(--theme-ui-glow) 40%, transparent) 0%,
+      color-mix(in srgb, var(--theme-ui-glow) 26%, transparent) 12%,
+      color-mix(in srgb, var(--theme-ui-glow) 14%, transparent) 24%,
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      color-mix(in srgb, var(--theme-ui-glow) 32%, transparent) 0%,
+      color-mix(in srgb, var(--theme-ui-glow) 20%, transparent) 12%,
+      color-mix(in srgb, var(--theme-ui-glow) 10%, transparent) 24%,
+      color-mix(in srgb, var(--theme-background-active) 10%, transparent) 34%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      color-mix(in srgb, var(--theme-ui-glow) 16%, transparent) 0%,
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 12% 88%,
+      color-mix(in srgb, var(--theme-ui-glow) 12%, transparent) 0%,
+      transparent 22%
+    ),
+    var(--theme-background-primary);
   height: 100%;
 }
 
 .main-layout__frame {
   height: 100%;
-  /* min-height: calc(100vh - 2.5rem); */
   display: grid;
-  /* grid-template-columns: 8.75rem minmax(0, 1fr) minmax(0, 1fr) 7rem; */
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
     'header header header header'
     'aside main main empty'
     'footer footer footer footer';
-  /* gap: 1.25rem; */
-  /* padding: 1rem; */
-  /* background: color-mix(
-    in srgb,
-    var(--theme-background-secondary) 76%,
-    var(--theme-background-primary)
-  ); */
+  background: color-mix(in srgb, var(--theme-background-secondary) 58%, transparent);
   box-sizing: border-box;
 }
 

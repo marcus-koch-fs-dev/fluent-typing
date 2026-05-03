@@ -14,9 +14,9 @@
 .footer__badge {
   width: 2rem;
   height: 2rem;
-  border: 2px solid var(--theme-text-active);
+  border: 2px solid color-mix(in srgb, var(--theme-ui-icon) 72%, var(--theme-text-passive));
   border-radius: 999px;
   background: transparent;
-  color: var(--theme-text-active);
+  color: color-mix(in srgb, var(--theme-ui-icon) 72%, var(--theme-text-passive));
   font: inherit;
 }
