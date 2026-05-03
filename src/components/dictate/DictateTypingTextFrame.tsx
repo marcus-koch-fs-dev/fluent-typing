@@ -22,6 +22,7 @@ function DictateTypingTextFrame({
   onKeyDown,
 }: DictateTypingTextFrameProps) {
   const characterComparisons = compareTypedText(typedText, referenceText);
+  const showCursor = !typedTextHidden;
 
   return (
     <div
@@ -52,6 +53,12 @@ function DictateTypingTextFrame({
             </span>
           );
         })}
+        {showCursor ? (
+          <span
+            className="dictate-typing__cursor dictate-typing__cursor--pipe"
+            aria-hidden="true"
+          />
+        ) : null}
       </div>
     </div>
   );

@@ -6,7 +6,7 @@
   max-height: 18rem;
   overflow: auto;
   padding: 0.9rem 1rem 0.8rem;
-  border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent);
+  /* border: 1px solid color-mix(in srgb, var(--theme-text-active) 44%, transparent); */
   border-radius: 0.4rem;
   background: var(--theme-background-active);
 }
@@ -46,7 +46,34 @@
   color: var(--theme-text-active);
 }
 
+.dictate-typing__cursor {
+  display: inline-block;
+  vertical-align: baseline;
+  pointer-events: none;
+  animation: dictate-typing-cursor-blink 1.1s steps(1, end) infinite;
+}
+
+.dictate-typing__cursor--pipe {
+  width: 0.08em;
+  height: 1.1em;
+  margin-left: 0.04em;
+  border-radius: 999px;
+  background: var(--theme-text-active);
+}
+
 .dictate-typing__raw-text--hidden {
   visibility: hidden;
   pointer-events: none;
+}
+
+@keyframes dictate-typing-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
 }

@@ -1,5 +1,13 @@
 # Fluent Typing Features
 
+## Already Implemented
+
+- Dictate: separate `DictateTypingTextFrame` fuer den gerenderten Schreibbereich
+- Dictate: zeichenweiser Vergleich zwischen getipptem Text und Referenztext
+- Dictate: visuelle Zustaende fuer korrekt, falsch und Gross-/Kleinschreib-Mismatch
+- Dictate: Toggle zum Ein- und Ausblenden des getippten Texts
+- Dictate: blinkender `pipe`-Cursor im Schreibbereich
+
 ## Current Modes
 
 - Dictation-Modus mit Chunk-Playback und Fortschritts-Gating
@@ -18,6 +26,7 @@
 ## UI And Assistance
 
 - On-screen Keyboard als optionale Hilfe
+- Dictate: Cursor-Stile spaeter zusaetzlich waehlbar als `underline` oder `block`
 - Theme-Presets weiter verfeinern
 - Kontrastschutz oder Warnung bei schlecht lesbaren Farbkombinationen
 - Desktop-UI fuer `Source text` und `Typing area` weiter entschlacken
