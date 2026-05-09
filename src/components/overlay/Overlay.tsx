@@ -6,13 +6,14 @@ type OverlayProps = {
   title: string;
   onClose: () => void;
   children: React.ReactNode;
+  panelClassName?: string;
 };
 
-export function Overlay({ eyebrow, title, onClose, children }: OverlayProps) {
+export function Overlay({ eyebrow, title, onClose, children, panelClassName }: OverlayProps) {
   return (
     <div className="overlay" role="presentation" onClick={onClose}>
       <section
-        className="overlay__panel"
+        className={`overlay__panel ${panelClassName ?? ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="overlay-title"

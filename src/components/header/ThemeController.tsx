@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { DictateSettingsContext } from '@/context/DictateSettingsContext';
+import Slider from '@/components/forms/Slider';
 import { useTheme } from '@hooks/useTheme';
 import {
   CUSTOM_THEME_IDS,
@@ -9,7 +11,17 @@ import {
 
 function ThemeController() {
   const { activeCustomThemeId, setTheme, theme, themeId, updateCustomThemeColor } = useTheme();
+  const dictateSettings = useContext(DictateSettingsContext);
   const [showThemePanel, setShowThemePanel] = useState(false);
+
+  if (!dictateSettings) {
+    throw new Error('ThemeController must be used within DictateSettingsProvider');
+  }
+
+  const {
+    settings: { workspaceWidth },
+    setSettings,
+  } = dictateSettings;
 
   return (
     <div className="header__theme-panel-anchor">
@@ -75,6 +87,19 @@ function ThemeController() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="header__theme-save-row">
+            <p className="header__theme-panel-kicker">Workspace</p>
+            <label className="header__theme-slider-field">
+              <Slider
+                min="22"
+                max="68"
+                step="0.5"
+                value={workspaceWidth}
+                onChange={(value) => setSettings((current) => ({ ...current, workspaceWidth: value }))}
+              />
+            </label>
           </div>
 
           <div className="header__theme-color-grid">

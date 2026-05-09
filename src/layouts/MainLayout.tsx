@@ -1,7 +1,9 @@
+import { useContext } from 'react';
 import Header from '@/components/header/Header';
 import { ModeOverlayContent } from '@/components/overlay/ModeOverlayContent';
 import { StatsOverlayContent } from '@/components/overlay/StatsOverlayContent';
 import { Sidebar } from '@/components/navigation/Sidebar';
+import { DictateSettingsContext } from '@/context/DictateSettingsContext';
 import React, { useState } from 'react';
 import './mainLayout.css';
 import Footer from '@/components/footer/Footer';
@@ -13,6 +15,11 @@ interface MainLayoutProps {
 function MainLayout({ children }: MainLayoutProps) {
   const [showModeOverlay, setShowModeOverlay] = useState(false);
   const [showStatsOverlay, setShowStatsOverlay] = useState(false);
+  const dictateSettings = useContext(DictateSettingsContext);
+
+  const {
+    settings: { workspaceWidth },
+  } = dictateSettings;
 
   function handleModeClick() {
     setShowModeOverlay((current) => {
@@ -49,7 +56,12 @@ function MainLayout({ children }: MainLayoutProps) {
           onModeClick={handleModeClick}
           onStatsClick={handleStatsClick}
         />
-        <main className="main-layout__main">{children}</main>
+        <main
+          className="main-layout__main"
+          style={{ '--dictate-workspace-width': `${workspaceWidth}rem` } as React.CSSProperties}
+        >
+          {children}
+        </main>
         <div className="main-layout__empty" aria-hidden="true" />
         <Footer />
       </div>

@@ -123,6 +123,12 @@
   gap: 0.55rem;
 }
 
+.header__theme-slider-field {
+  display: grid;
+  align-items: center;
+  min-height: 1.25rem;
+}
+
 .header__theme-save-list {
   display: flex;
   flex-wrap: wrap;

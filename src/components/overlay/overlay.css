@@ -19,6 +19,10 @@
   box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 0.3);
 }
 
+.overlay__panel--mode {
+  width: min(64rem, calc(100vw - 3rem));
+}
+
 .overlay__header {
   display: flex;
   align-items: flex-start;
@@ -41,6 +45,13 @@
 .overlay__content {
   display: grid;
   gap: 1rem;
+}
+
+.overlay__mode-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
 }
 
 .overlay__list,
@@ -76,4 +87,92 @@
 .overlay__copy {
   margin: 0;
   color: var(--theme-text-passive);
+}
+
+.overlay__appearance {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.1rem 0;
+}
+
+.overlay__appearance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.overlay__appearance-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.overlay__appearance-note {
+  color: var(--theme-text-passive);
+  font-size: 0.69rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.overlay__appearance-preview {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.overlay__settings-grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.overlay__control {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.5rem 0.65rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--theme-ui-border) 42%, transparent);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--theme-background-active) 44%, transparent);
+}
+
+.overlay__control-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--theme-text-normal);
+  font-size: 0.74rem;
+}
+
+.overlay__select {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--theme-ui-border) 52%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--theme-background-active) 58%, transparent);
+  color: var(--theme-text-normal);
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.overlay__select:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 860px) {
+  .overlay__mode-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .overlay__appearance-header {
+    display: grid;
+  }
+
+  .overlay__appearance-note {
+    text-align: left;
+  }
+
+  .overlay__settings-grid {
+    grid-template-columns: 1fr;
+  }
 }

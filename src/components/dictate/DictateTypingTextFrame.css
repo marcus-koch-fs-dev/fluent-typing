@@ -11,14 +11,28 @@
   background: var(--theme-background-active);
 }
 
+.dictate-typing__text-frame--preview {
+  min-height: 12rem;
+  max-height: none;
+}
+
 .dictate-typing__text-frame:focus {
   border-color: color-mix(in srgb, var(--theme-text-normal) 72%, transparent);
   outline: none;
 }
 
 .dictate-typing__raw-text {
-  min-height: rem;
+  min-height: 3rem;
   white-space: pre-wrap;
+  font-family: var(--dictate-font-family, inherit);
+  font-size: var(--dictate-font-size, 1rem);
+  line-height: var(--dictate-line-height, 1.45);
+  letter-spacing: var(--dictate-letter-spacing, 0px);
+  color: var(--theme-text-active);
+}
+
+.dictate-typing__preview-copy {
+  margin: 0;
   color: var(--theme-text-active);
 }
 
