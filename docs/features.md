@@ -46,3 +46,4 @@
 - Diese Datei ist die zentrale Stelle fuer neue Feature-Ideen.
 - Ideen aus `docs/strategy.md` und `docs/ui-notes.md` wurden hier als Startpunkt uebernommen.
 - Bei kuenftigen Dictate- oder UI-Arbeiten diese Liste gelegentlich gegen den aktuellen Stand pruefen.
+- Dictate-Appearance-Settings liegen aktuell in `localStorage`; falls spaeter SSR oder Pre-Rendering dazukommt, den Browser-Zugriff aus der Modulebene in eine sichere Client-Initialisierung verschieben.
