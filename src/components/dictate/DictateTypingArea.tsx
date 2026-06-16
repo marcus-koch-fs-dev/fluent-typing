@@ -16,11 +16,10 @@ type DictateTypingAreaProps = {
   isVisible: boolean;
   showProgressDetails: boolean;
   showErrorHighlights: boolean;
+  referenceText: string;
   onToggleProgressDetails: () => void;
   onToggleErrorHighlights: () => void;
 };
-
-const REFERENCE_TEXT = `The clearest ideas arrive when your hands can keep up with your hearing.`;
 
 /**
  * Minimal typing surface for raw keyboard input before dictation rules are applied.
@@ -29,6 +28,7 @@ function DictateTypingArea({
   isVisible,
   showProgressDetails,
   showErrorHighlights,
+  referenceText,
   onToggleProgressDetails,
   onToggleErrorHighlights,
 }: DictateTypingAreaProps) {
@@ -72,7 +72,7 @@ function DictateTypingArea({
           typedText={typedText}
           typedTextHidden={typedTextHidden}
           showErrorHighlights={showErrorHighlights}
-          referenceText={REFERENCE_TEXT}
+          referenceText={referenceText}
           onFocusFrame={focusFrame}
           onKeyDown={handleKeyDown}
         />

@@ -1,79 +1,63 @@
-# React + TypeScript + Vite
+# Fluent Typing
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Audio-driven typing trainer that builds muscle memory by reducing visual dependency. You **hear** the text, you **type** it, the reference text and an on-screen keyboard are optional assistance only.
 
-## Project Strategy
+> Status: work in progress / pre-MVP. Core dictation loop and UI scaffolding in place; speech playback and full evaluation still ahead.
 
-The implementation strategy and architecture decisions are documented here:
+## What it does
 
-- [docs/strategy.md](docs/strategy.md)
+- **Primary loop**: listen → type → evaluate → repeat.
+- **Source text library**: pick from built-in samples or paste/manage your own user texts (persisted locally).
+- **Dictate appearance**: tune font, size, line height and letter spacing; theme system with color presets.
+- **Reference text & typing area**: independently toggleable so you can train with or without visual aid.
 
-Currently, two official plugins are available:
+## Modes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dictation** — chunk-based audio playback gated by typed progress.
+- **Motorik** — letters, letter groups and short word patterns for finger memory.
+- **Third mode** — intentionally open; architecture is designed to extend without rewriting the dictation flow.
 
-## React Compiler
+See [docs/strategy.md](docs/strategy.md) for the full architecture and [docs/features.md](docs/features.md) for the feature backlog / TODOs.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- **React 19** + **TypeScript**
+- **Vite 8** (dev server & build)
+- **React Router 7**
+- **Tabler Icons** for iconography
+- **Vitest** + **React Testing Library** + **jsdom**
+- **ESLint** + **Prettier**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Scripts
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```sh
+npm run dev        # Vite dev server
+npm run build      # type-check + production build
+npm run test       # Vitest single run
+npm run test:watch # Vitest watch mode
+npm run lint       # ESLint
+npm run format     # Prettier --write
+npm run preview    # serve built dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Roadmap
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+Tracked in [docs/features.md](docs/features.md). Highlights still open:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+- Speech playback via Web Speech API
+- Local storage for texts and sessions (settings already persisted)
+- On-screen keyboard as optional assistance
+- Database-backed text/session storage (later)
+- Width slider for the dictate page, reset button, cursor style options
+- Database storage and multi-device sync (later)
+
+## Built with AI
+
+This project is being developed together with AI coding assistants — **Claude Code** and **Codex**. Their configuration directories are intentionally tracked in this repo (`.claude/`, `.codex/`) so the workflow is visible.
+
+Additional docs:
+
+- [docs/strategy.md](docs/strategy.md) — product goal, architecture, mode rules
+- [docs/features.md](docs/features.md) — feature backlog and TODOs
+- [docs/ui-notes.md](docs/ui-notes.md) — UI notes
+- [docs/codex-rules.md](docs/codex-rules.md) — Codex working rules

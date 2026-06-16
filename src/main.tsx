@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from '@/App.tsx';
 import { DictateSettingsProvider } from '@/context/DictateSettingsContext';
+import { SourceTextProvider } from './context/sourceTextContext/SourceTextContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 
 createRoot(document.getElementById('root')!).render(
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <ThemeProvider>
         <DictateSettingsProvider>
-          <App />
+          <SourceTextProvider>
+            <App />
+          </SourceTextProvider>
         </DictateSettingsProvider>
       </ThemeProvider>
     </BrowserRouter>

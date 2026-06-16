@@ -8,6 +8,7 @@ import {
   THEME_COLOR_GROUPS,
   type ThemeColorGroup,
 } from '@/themes/themes';
+import './themeController.css'
 
 function ThemeController() {
   const { activeCustomThemeId, setTheme, theme, themeId, updateCustomThemeColor } = useTheme();

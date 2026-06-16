@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/marcus/**)",
+      "Read(//home/marcus/Bilder/**)",
+      "Bash(pnpm remove *)",
+      "Bash(git checkout *)"
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import { Overlay } from './Overlay';
+import './statsOverlayContent.css'
 
 type StatsOverlayContentProps = {
   onClose: () => void;

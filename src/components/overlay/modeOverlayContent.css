@@ -1,0 +1,50 @@
+.mode-overlay__layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.mode-overlay__detail {
+  display: grid;
+  gap: 1rem;
+}
+
+.mode-overlay__source-manager {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.1rem 0;
+}
+
+.mode-overlay__frame-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.mode-overlay__actions-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mode-overlay__dialog-fields {
+  display: grid;
+  gap: 0.65rem;
+}
+
+@media (max-width: 860px) {
+  .mode-overlay__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-overlay__frame-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-overlay__actions-column {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

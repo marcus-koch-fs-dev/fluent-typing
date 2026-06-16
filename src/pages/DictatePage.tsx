@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import './DictatePage.css';
 import { DictateSettingsContext } from '@/context/DictateSettingsContext';
+import { useSourceTextContext } from '@/context/sourceTextContext/SourceTextContext';
 import DictateSource from '@/components/dictate/DictateSource';
 import DictateTypingArea from '@/components/dictate/DictateTypingArea';
 import DictateProgressDetails from '@/components/dictate/DictateProgressDetails';
@@ -12,6 +13,7 @@ export function DictatePage() {
   const [showTypingArea, setShowTypingArea] = useState(true);
   const [showErrorHighlights, setShowErrorHighlights] = useState(true);
   const { settings } = useContext(DictateSettingsContext)!;
+  const { previewText } = useSourceTextContext();
 
   return (
     <section
@@ -32,12 +34,14 @@ export function DictatePage() {
       <div className="dictate-page__slot dictate-page__slot--source">
         <DictateSource
           isVisible={showSourceContent}
+          sourceText={previewText}
           onToggleVisibility={() => setShowSourceContent((current) => !current)}
         />
       </div>
       <div className="dictate-page__slot dictate-page__slot--typing">
         <DictateTypingArea
           isVisible={showTypingArea}
+          referenceText={previewText}
           showProgressDetails={showCurrentProgress}
           showErrorHighlights={showErrorHighlights}
           onToggleProgressDetails={() => setShowCurrentProgress((current) => !current)}
