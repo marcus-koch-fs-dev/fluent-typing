@@ -2,6 +2,8 @@
 
 Audio-driven typing trainer that builds muscle memory by reducing visual dependency. You **hear** the text, you **type** it, the reference text and an on-screen keyboard are optional assistance only.
 
+![Fluent Typing main page](docs/main-page.png)
+
 > Status: work in progress / pre-MVP. Core dictation loop and UI scaffolding in place; speech playback and full evaluation still ahead.
 
 ## What it does
